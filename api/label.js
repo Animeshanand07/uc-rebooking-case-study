@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   const text = String((req.body || {}).text || "").slice(0, 3000).trim();
   if (!text) return res.status(400).json({ error: "No review text" });
   try {
-    const out = await runAgent({ system: PROMPT, user: "Review:\n" + text, maxTokens: 300 });
+    const out = await runAgent({ system: PROMPT, user: "Review:\n" + text, maxTokens: 1200 });
     res.status(200).json({ labels: parseJSON(out.text || ""), text: out.text });
   } catch (e) { res.status(e.status === 503 ? 503 : 502).json({ error: e.message }); }
 }
