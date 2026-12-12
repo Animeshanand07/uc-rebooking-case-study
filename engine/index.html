@@ -368,6 +368,7 @@ let sample=null,server=false,busy=false;
 $('twEx').onclick=()=>{$('twText').value="Booked AC repair. Technician said the PCB was gone and charged 4,500. Two weeks later same problem. Warranty request keeps getting rescheduled. My building's local mechanic fixed it for 600. Won't use them for repairs again.";};
 $('twGo').onclick=async()=>{
  const text=$('twText').value.trim(); if(!text||busy) return;
+ if(!sample&&!server){try{const h=await (await fetch('../api/health')).json();server=!!(h&&h.ai);}catch(e){}}
  if(!sample&&!server){$('twMsg').textContent='The AI labeller is not switched on for this copy.';return;}
  busy=true;$('twGo').disabled=true;$('twMsg').textContent='Labelling…';$('twOut').textContent='';
  try{
