@@ -1,0 +1,53 @@
+segment,segment_label,n,theme,label,share
+returners,Returners (say they keep booking / regular users),133,REL,Booking reliability (cancel / no-show / reschedule),18.8
+returners,Returners (say they keep booking / regular users),133,GOOD,Good professional / job,15.0
+returners,Returners (say they keep booking / regular users),133,PRC,"Price, fees & surge",12.0
+returners,Returners (say they keep booking / regular users),133,PRO,Can't get the same professional again,11.3
+returners,Returners (say they keep booking / regular users),133,QLT,Workmanship / competence,9.8
+returners,Returners (say they keep booking / regular users),133,APP,App bugs & UX,4.5
+returners,Returners (say they keep booking / regular users),133,CNV,Convenience / one-stop,4.5
+returners,Returners (say they keep booking / regular users),133,OTH,Other,3.8
+returners,Returners (say they keep booking / regular users),133,CMP,Switched to a competitor app,3.0
+returners,Returners (say they keep booking / regular users),133,PKG,Prepaid pack unusable,3.0
+returners,Returners (say they keep booking / regular users),133,OFF,Went to local / direct provider,2.3
+returners,Returners (say they keep booking / regular users),133,TRU,Trust & peace of mind,2.3
+returners,Returners (say they keep booking / regular users),133,ROUT,Planned / recurring use,2.3
+returners,Returners (say they keep booking / regular users),133,SUP,"Support unreachable (AI bot, no human)",1.5
+returners,Returners (say they keep booking / regular users),133,UPS,Upselling & over-diagnosis,1.5
+returners,Returners (say they keep booking / regular users),133,WAR,Fix did not last / warranty friction,1.5
+returners,Returners (say they keep booking / regular users),133,NEED,Need-driven / backup use,1.5
+returners,Returners (say they keep booking / regular users),133,SCOPE,Unclear scope (what is included),0.8
+returners,Returners (say they keep booking / regular users),133,DMG,Damage / safety,0.8
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,PRC,"Price, fees & surge",18.2
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,CMP,Switched to a competitor app,16.7
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,QLT,Workmanship / competence,13.6
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,REL,Booking reliability (cancel / no-show / reschedule),13.6
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,OTH,Other,10.6
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,OFF,Went to local / direct provider,9.1
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,DMG,Damage / safety,4.5
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,UPS,Upselling & over-diagnosis,4.5
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,SUP,"Support unreachable (AI bot, no human)",4.5
+lapsing,"Lapsing (say they stopped, or show an alternative)",66,WAR,Fix did not last / warranty friction,4.5
+loyal_at_risk,Loyal but at risk (regular users now negative),45,REL,Booking reliability (cancel / no-show / reschedule),33.3
+loyal_at_risk,Loyal but at risk (regular users now negative),45,PRC,"Price, fees & surge",20.0
+loyal_at_risk,Loyal but at risk (regular users now negative),45,QLT,Workmanship / competence,8.9
+loyal_at_risk,Loyal but at risk (regular users now negative),45,PRO,Can't get the same professional again,6.7
+loyal_at_risk,Loyal but at risk (regular users now negative),45,OFF,Went to local / direct provider,6.7
+loyal_at_risk,Loyal but at risk (regular users now negative),45,PKG,Prepaid pack unusable,6.7
+loyal_at_risk,Loyal but at risk (regular users now negative),45,OTH,Other,4.4
+loyal_at_risk,Loyal but at risk (regular users now negative),45,CMP,Switched to a competitor app,4.4
+loyal_at_risk,Loyal but at risk (regular users now negative),45,SUP,"Support unreachable (AI bot, no human)",2.2
+loyal_at_risk,Loyal but at risk (regular users now negative),45,UPS,Upselling & over-diagnosis,2.2
+loyal_at_risk,Loyal but at risk (regular users now negative),45,DMG,Damage / safety,2.2
+loyal_at_risk,Loyal but at risk (regular users now negative),45,WAR,Fix did not last / warranty friction,2.2
+happy_nonreturn,"4-5 star, no stated return",55,REL,Booking reliability (cancel / no-show / reschedule),25.5
+happy_nonreturn,"4-5 star, no stated return",55,PRC,"Price, fees & surge",18.2
+happy_nonreturn,"4-5 star, no stated return",55,SCOPE,Unclear scope (what is included),14.5
+happy_nonreturn,"4-5 star, no stated return",55,APP,App bugs & UX,14.5
+happy_nonreturn,"4-5 star, no stated return",55,QLT,Workmanship / competence,9.1
+happy_nonreturn,"4-5 star, no stated return",55,SUP,"Support unreachable (AI bot, no human)",5.5
+happy_nonreturn,"4-5 star, no stated return",55,OTH,Other,5.5
+happy_nonreturn,"4-5 star, no stated return",55,PRO,Can't get the same professional again,1.8
+happy_nonreturn,"4-5 star, no stated return",55,PKG,Prepaid pack unusable,1.8
+happy_nonreturn,"4-5 star, no stated return",55,UPS,Upselling & over-diagnosis,1.8
+happy_nonreturn,"4-5 star, no stated return",55,CMP,Switched to a competitor app,1.8

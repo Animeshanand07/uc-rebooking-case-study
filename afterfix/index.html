@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterFix: your post-repair companion</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mute:#5f5f5a;--line:#e3e1da;--acc:#1f6f5c;--acc2:#e9f3ef;--warn:#9a4b00;--warnbg:#fff4e5;--bad:#a12b2b}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#eeede8;--mute:#a7a59d;--line:#34332f;--acc:#5cc2a5;--acc2:#1c2e28;--warn:#ffb866;--warnbg:#2e2416;--bad:#ff8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:64px;resize:vertical}
+.full{grid-column:1/-1}
+button{font:inherit;border:0;border-radius:8px;padding:11px 18px;cursor:pointer}
+.primary{background:var(--acc);color:#fff;font-weight:600}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.app{border:1px solid var(--line);border-radius:8px;padding:8px}
+.app label{color:var(--ink);display:flex;gap:6px;align-items:center;margin:0}
+.app input[type=checkbox]{width:auto}
+.app select{margin-top:6px;padding:6px;font-size:14px}
+.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:var(--warnbg);color:var(--bad)}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.trace{font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:260px;overflow:auto;white-space:pre-wrap}
+.note{font-size:14px;color:var(--mute)}
+.wcard{border:2px dashed var(--acc);border-radius:12px;padding:14px;background:var(--acc2)}
+.wcard .big{font-size:22px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.hidden{display:none}
+.out p{margin:6px 0}
+.fb button{padding:8px 14px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AfterFix</h1>
+  <p class="sub">Just had a home repair or appliance service? Tell AfterFix what was done. It explains the job in plain words, checks the price against public price guides, makes your warranty card, tells you what to watch for this week, and shows what (if anything) your home needs in the next 90 days.</p>
+
+  <div class="card">
+    <h2>1. The job you just had done</h2>
+    <div class="grid">
+      <div><label for="appliance">Appliance or service</label>
+        <select id="appliance">
+          <option value="ac_split">Split AC</option><option value="ac_window">Window AC</option>
+          <option value="washing_machine">Washing machine</option><option value="refrigerator">Refrigerator</option>
+          <option value="ro">Water purifier (RO/UV)</option><option value="geyser">Geyser</option>
+          <option value="microwave">Microwave</option><option value="other">Other home repair</option>
+        </select></div>
+      <div><label for="city">City</label><input id="city" placeholder="e.g. Bengaluru"></div>
+      <div class="full"><label for="problem">What was the problem before the visit?</label><textarea id="problem" placeholder="e.g. AC was running but not cooling, water dripping from indoor unit"></textarea></div>
+      <div class="full"><label for="work">What did the technician say they did or replaced?</label><textarea id="work" placeholder="e.g. Gas refill R32, replaced capacitor, jet cleaning"></textarea></div>
+      <div><label for="paid">Total amount paid (₹)</label><input id="paid" type="number" min="0" placeholder="e.g. 3800"></div>
+      <div><label for="date">Service date</label><input id="date" type="date"></div>
+      <div><label for="wdays">Warranty given (days)</label><input id="wdays" type="number" min="0" value="30"></div>
+      <div><label for="worry">Anything worrying you? (optional)</label><input id="worry" placeholder="e.g. Was gas refill really needed?"></div>
+    </div>
+    <p class="note">Don't add your name, phone, address, invoice or screenshots. AfterFix only needs the details above.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Your home (for the 90-day plan)</h2>
+    <p class="note">Tick the appliances you have and roughly when each was last serviced. AfterFix will say "nothing needed" when that's the honest answer.</p>
+    <div class="apps" id="apps"></div>
+  </div>
+
+  <div class="row" style="margin-bottom:18px">
+    <button class="primary" id="go">Make my after-service report</button>
+    <button class="ghost" id="example">Fill an example</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="card out" id="explain"><h2>What was done, in plain words</h2><div id="explainBody"></div></div>
+    <div class="grid">
+      <div class="card" id="priceCard"><h2>Was the price fair?</h2><div id="priceBody"></div></div>
+      <div class="card"><h2>Your warranty card</h2><div id="warrantyBody"></div></div>
+    </div>
+    <div class="card"><h2>Watch list for the next 7 days</h2><div id="watchBody"></div></div>
+    <div class="card"><h2>Your 90-day home care plan</h2><div id="planBody"></div></div>
+    <div class="card"><h2>Questions worth asking</h2><div id="askBody"></div></div>
+    <div class="card fb"><h2>Did this settle your doubt?</h2>
+      <label for="fbtext">What confused you or was missing? (optional, no personal details)</label>
+      <textarea id="fbtext" placeholder="e.g. I didn't know my gas type"></textarea>
+      <div class="row" style="margin-top:10px"><button class="ghost" data-fb="yes">Yes</button><button class="ghost" data-fb="partly">Partly</button><button class="ghost" data-fb="no">No</button><span class="note" id="fbmsg"></span></div>
+      <p class="note">Your answer is saved without your name, along with the appliance type and what the report showed, to help improve AfterFix.</p>
+    </div>
+    <div class="card"><h2>How AfterFix worked this out</h2>
+      <p class="note">Each step the assistant chose, with what it looked up. Prices come from public price guides only.</p>
+      <div class="trace" id="trace"></div>
+    </div>
+  </div>
+
+  <div class="card note">
+    <b>What AfterFix does not do.</b> It doesn't book anything, contact any company or technician, or touch any account. It works only from what you type and from public price guides. Prices are indicative ranges from those guides and vary by city, brand and model: treat them as a reason to ask questions, not as proof.
+    <div id="srcList" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<script>
+// ---------- Reference data (public price guides, fetched Dec 2026) ----------
+const SOURCES = {
+  ITV: {name:"India TV News, AC service cost guide (Mar 2026)", url:"https://www.indiatvnews.com/technology/news/ac-service-cost-in-india-how-much-should-you-pay-for-cleaning-gas-filling-and-repairs-2026-03-14-1033754"},
+  NB:  {name:"NoBroker appliance services price list, Bengaluru", url:"https://www.nobroker.in/appliance-services-in-bangalore"},
+  MB:  {name:"Mannubhai, RO repair cost in India", url:"https://www.mannubhai.com/blog/ro-repair-cost-india"}
+};
+const PRICES = [
+  // appliance, item, keywords, low, high, src
+  ["ac_split","Basic service",["service","basic","wet","servicing"],500,1000,"ITV"],
+  ["ac_split","Deep / jet cleaning (indoor + outdoor)",["jet","deep","foam","clean"],900,1500,"ITV"],
+  ["ac_split","Gas refill (R22)",["r22"],1800,2500,"ITV"],
+  ["ac_split","Gas refill (R410A)",["r410"],2500,3500,"ITV"],
+  ["ac_split","Gas refill (R32)",["r32"],2500,3800,"ITV"],
+  ["ac_split","Gas refill (type not known)",["gas","refill","refrigerant","top up","top-up"],2000,3500,"ITV"],
+  ["ac_split","Drain pipe cleaning",["drain","pipe","leak","dripping"],200,500,"ITV"],
+  ["ac_split","Filter replacement",["filter"],500,1200,"ITV"],
+  ["ac_split","Capacitor replacement",["capacitor"],300,900,"ITV"],
+  ["ac_split","PCB repair",["pcb","board"],2000,5000,"ITV"],
+  ["ac_split","Fan motor replacement",["fan motor","motor","fan"],1500,3000,"ITV"],
+  ["ac_split","Compressor repair",["compressor"],5000,12000,"ITV"],
+  ["ac_window","Basic service",["service","basic","servicing"],400,700,"ITV"],
+  ["ac_window","Deep cleaning",["deep","jet","clean"],700,1500,"ITV"],
+  ["ac_window","Gas refill",["gas","refill","r22","r32","r410"],1800,3000,"ITV"],
+  ["ac_window","Capacitor replacement",["capacitor"],300,900,"ITV"],
+  ["ac_window","PCB repair",["pcb","board"],2000,5000,"ITV"],
+  ["ac_window","Compressor repair",["compressor"],5000,12000,"ITV"],
+  ["washing_machine","Check-up / visit",["check","visit","inspection"],99,199,"NB"],
+  ["washing_machine","Descaling",["descal"],200,799,"NB"],
+  ["washing_machine","Heater",["heater"],750,750,"NB"],
+  ["washing_machine","Wash motor",["wash motor"],1700,1700,"NB"],
+  ["washing_machine","Spin motor",["spin"],1850,1850,"NB"],
+  ["washing_machine","Gear box",["gear"],1500,1500,"NB"],
+  ["washing_machine","PCB repair",["pcb","board"],2600,2600,"NB"],
+  ["washing_machine","Direct drive motor",["direct drive","bldc","motor"],3900,4000,"NB"],
+  ["refrigerator","Check-up / visit",["check","visit","inspection"],99,193,"NB"],
+  ["refrigerator","Gas charge",["gas","refill","charge"],1400,2250,"NB"],
+  ["refrigerator","Thermostat",["thermostat"],690,780,"NB"],
+  ["refrigerator","Fan motor",["fan"],950,1700,"NB"],
+  ["refrigerator","Condenser coil",["condenser","coil"],1000,1300,"NB"],
+  ["refrigerator","Door gasket",["gasket","door seal","rubber"],1650,2100,"NB"],
+  ["refrigerator","Compressor (with relay, OLP, capacitor)",["compressor"],3200,6450,"NB"],
+  ["refrigerator","Inverter compressor",["inverter"],6400,7400,"NB"],
+  ["ro","Technician visit",["visit","check","inspection"],300,600,"MB"],
+  ["ro","Regular service",["service","servicing"],1259,1459,"NB"],
+  ["ro","Membrane",["membrane"],877,3500,"NB/MB"],
+  ["ro","Sediment / pre-filter",["sediment","pre filter","pre-filter","prefilter"],250,800,"NB/MB"],
+  ["ro","Full filter set (sediment, carbon, post-carbon)",["filter set","all filters","carbon","filters"],1500,2500,"MB"],
+  ["ro","Booster pump",["pump","booster"],1200,2800,"MB"],
+  ["ro","Solenoid valve",["solenoid","sv"],600,1400,"MB"],
+  ["ro","UV lamp",["uv"],276,276,"NB"],
+  ["ro","Control board",["board","smps","pcb"],1500,4500,"MB"],
+  ["geyser","Check-up / visit",["check","visit"],207,207,"NB"],
+  ["geyser","Servicing / descaling",["service","descal","servicing"],513,594,"NB"],
+  ["geyser","Installation",["install"],387,414,"NB"],
+  ["microwave","Magnetron",["magnetron"],1500,1700,"NB"],
+  ["microwave","HV transformer",["transformer"],1700,1700,"NB"],
+  ["microwave","HV capacitor",["capacitor"],625,625,"NB"],
+  ["microwave","PCB repair",["pcb","board"],1400,2300,"NB"],
+  ["microwave","Turntable motor",["turntable"],650,650,"NB"],
+  ["microwave","Keypad repair",["keypad"],1450,1450,"NB"]
+];
+// Typical care intervals (general guidance; owner's manual wins)
+const CARE = {
+  ac_split:{label:"Split AC",months:6,what:"Routine service (filter, coil, drain check)",diy:"Rinse the indoor filters every 2 to 3 weeks in summer",seasonal:"before summer"},
+  ac_window:{label:"Window AC",months:6,what:"Routine service",diy:"Rinse the front filter every 2 to 3 weeks in summer",seasonal:"before summer"},
+  ro:{label:"Water purifier (RO/UV)",months:6,what:"Filter check and service (membrane only if output TDS rises or flow drops)",diy:"Note the water taste and flow; a TDS pen is cheap"},
+  geyser:{label:"Geyser",months:12,what:"Descaling and anode check, mainly in hard-water areas",diy:"Look for rust-coloured water or rumbling sounds"},
+  washing_machine:{label:"Washing machine",months:0,what:"No routine technician visit needed",diy:"Run an empty hot drum-clean cycle monthly and clean the filter"},
+  refrigerator:{label:"Refrigerator",months:0,what:"No routine technician visit needed",diy:"Wipe the door gasket and dust the back coils every few months"},
+  microwave:{label:"Microwave",months:0,what:"No routine technician visit needed",diy:"Keep the waveguide cover clean"}
+};
+const APP_LABEL = {ac_split:"Split AC",ac_window:"Window AC",washing_machine:"Washing machine",refrigerator:"Refrigerator",ro:"Water purifier (RO/UV)",geyser:"Geyser",microwave:"Microwave",other:"Other home repair"};
+
+// ---------- Small helpers ----------
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; };
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const addDays = (d, n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const fmt = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const todayISO = () => new Date().toISOString().slice(0,10);
+let traceLines = [];
+function trace(s){ traceLines.push(s); $("trace").textContent = traceLines.join("\n"); }
+
+// Sources footer
+(function(){ const d=$("srcList"); d.appendChild(el("span","Price sources: ")); Object.values(SOURCES).forEach((s,i)=>{ const a=el("a",s.name); a.href=s.url; a.target="_blank"; a.rel="noopener"; d.appendChild(a); if(i<2) d.appendChild(el("span"," · ")); }); })();
+
+// Home appliances picker
+(function(){
+  const box=$("apps");
+  Object.entries(CARE).forEach(([k,v])=>{
+    const w=el("div",null,"app"); const l=el("label"); const cb=document.createElement("input"); cb.type="checkbox"; cb.id="has_"+k; l.appendChild(cb); l.appendChild(el("span",v.label)); w.appendChild(l);
+    const s=document.createElement("select"); s.id="last_"+k;
+    [["0","Serviced in the last month"],["3","About 3 months ago"],["6","About 6 months ago"],["9","About 9 months ago"],["12","A year ago or more"],["-1","Never / don't know"]].forEach(([v2,t])=>{const o=el("option",t);o.value=v2;s.appendChild(o);});
+    w.appendChild(s); box.appendChild(w);
+  });
+  $("date").value = todayISO();
+})();
+
+// ---------- Tools (deterministic; the assistant decides which to call) ----------
+function price_reference({appliance, work_text}){
+  const t=(work_text||"").toLowerCase();
+  let rows = PRICES.filter(r=>r[0]===appliance);
+  let hits = rows.filter(r=>r[2].some(k=>t.includes(k)));
+  // prefer the specific gas type over the generic gas row
+  if(hits.some(r=>/R22|R410A|R32/.test(r[1]))) hits = hits.filter(r=>r[1]!=="Gas refill (type not known)");
+  const items = hits.map(r=>({item:r[1],low:r[3],high:r[4],source:r[5].split("/").map(s=>SOURCES[s].name).join(" + ")}));
+  const low = items.reduce((a,b)=>a+b.low,0), high = items.reduce((a,b)=>a+b.high,0);
+  return {matched_items:items, combined_low:low, combined_high:high, note: items.length? "Indicative public price-guide ranges; city, brand and model change the real figure. Visit fees may be extra or waived." : "No matching item in the reference table for this appliance."};
+}
+function warranty_card({service_date, warranty_days}){
+  const d = service_date? new Date(service_date) : new Date();
+  const days = Number(warranty_days)||0;
+  const exp = addDays(d, days);
+  const left = Math.ceil((exp - new Date())/86400000);
+  return {service_date:fmt(d), warranty_days:days, expires_on:fmt(exp), days_left:Math.max(left,0), status: days===0? "no warranty stated" : left<0? "expired" : left<=7? "ending soon" : "active",
+    how_to_claim:"Raise it from the booking in the app you used, under the help or warranty section, before the expiry date. Describe the symptom and when it started. Keep the replaced part's name and the amount paid noted down."};
+}
+function home_care_due({home}){
+  const due=[], fine=[];
+  (home||[]).forEach(h=>{
+    const c=CARE[h.appliance]; if(!c) return;
+    if(!c.months){ fine.push({appliance:c.label, reason:c.what, diy:c.diy}); return; }
+    const since = h.months_since_service<0 ? c.months : h.months_since_service;
+    const dueIn = c.months - since; // months from today
+    if(dueIn <= 3) due.push({appliance:c.label, what:c.what, when: dueIn<=0? "due now" : `in about ${dueIn} month${dueIn>1?"s":""}`, diy:c.diy, seasonal:c.seasonal||null});
+    else fine.push({appliance:c.label, reason:`Not due for about ${dueIn} months`, diy:c.diy});
+  });
+  return {due_in_90_days:due, nothing_needed_for:fine, rule:"Typical intervals from general maintenance guidance; the owner's manual wins. Only items due within 90 days are listed as due."};
+}
+
+// ---------- Read form ----------
+function readForm(){
+  const home = Object.keys(CARE).filter(k=>$("has_"+k).checked).map(k=>({appliance:k, months_since_service:Number($("last_"+k).value)}));
+  return {appliance:$("appliance").value, appliance_label:APP_LABEL[$("appliance").value], city:$("city").value.trim(), problem:$("problem").value.trim(), work:$("work").value.trim(), paid:Number($("paid").value)||0, service_date:$("date").value||todayISO(), warranty_days:Number($("wdays").value)||0, worry:$("worry").value.trim(), home};
+}
+
+// ---------- Rendering ----------
+function list(container, items){ const ul=el("ul"); items.forEach(i=>ul.appendChild(el("li",i))); container.appendChild(ul); }
+let lastReport={};
+function renderPrice(pr, paid, verdictText){
+  const b=$("priceBody"); b.textContent="";
+  lastReport.price_items = pr&&pr.matched_items? pr.matched_items.length : 0; lastReport.price_status="no reference";
+  if(pr && pr.matched_items && pr.matched_items.length){
+    const t=el("table"); const hr=el("tr"); ["Item","Typical range"].forEach(h=>hr.appendChild(el("th",h))); t.appendChild(hr);
+    pr.matched_items.forEach(m=>{const tr=el("tr"); tr.appendChild(el("td",m.item)); tr.appendChild(el("td", m.low===m.high? inr(m.low) : inr(m.low)+" to "+inr(m.high))); t.appendChild(tr);});
+    const tr=el("tr"); tr.appendChild(el("td","Combined")); tr.appendChild(el("td",inr(pr.combined_low)+" to "+inr(pr.combined_high))); t.appendChild(tr);
+    b.appendChild(t);
+    if(paid){ const p=el("p"); let cls="pill", lab="Within the usual range";
+      if(paid>pr.combined_high*1.25){cls="pill bad"; lab="Well above the usual range";} else if(paid>pr.combined_high){cls="pill warn"; lab="A bit above the usual range";} else if(paid<pr.combined_low*0.8){cls="pill"; lab="Below the usual range";}
+      lastReport.price_status=lab; p.appendChild(el("span",lab,cls)); p.appendChild(el("span","  You paid "+inr(paid)+".")); b.appendChild(p); }
+  } else b.appendChild(el("p","No public price reference found for this job, so AfterFix can't judge the price.","note"));
+  if(verdictText) b.appendChild(el("p",verdictText));
+  b.appendChild(el("p","Ranges are indicative from public guides; brand, model and city change the real price.","note"));
+}
+function renderWarranty(w, symptoms){
+  const b=$("warrantyBody"); b.textContent="";
+  const c=el("div",null,"wcard");
+  const st = w.status==="active"? "pill" : w.status==="ending soon"? "pill warn" : "pill bad";
+  c.appendChild(el("span",w.status,st));
+  c.appendChild(el("div","Valid till "+w.expires_on,"big"));
+  c.appendChild(el("div",w.days_left+" days left · serviced "+w.service_date+" · "+w.warranty_days+"-day warranty"));
+  if(symptoms && symptoms.length){ c.appendChild(el("h3","Raise a warranty claim if you see")); list(c,symptoms); }
+  c.appendChild(el("p",w.how_to_claim,"note"));
+  b.appendChild(c);
+}
+function renderPlan(plan, extraNote){
+  const b=$("planBody"); b.textContent="";
+  lastReport.plan_due = plan? plan.due_in_90_days.length : null; lastReport.plan_nothing_needed = plan? plan.due_in_90_days.length===0 : null;
+  if(!plan){ b.appendChild(el("p","Tick your appliances in step 2 to get a plan.","note")); return; }
+  if(!plan.due_in_90_days.length){ b.appendChild(el("span","Nothing needed in the next 90 days","pill")); b.appendChild(el("p","Your home doesn't need any paid service in the next 90 days based on what you entered. Book nothing for now.")); }
+  else { b.appendChild(el("h3","Due in the next 90 days")); const ul=el("ul"); plan.due_in_90_days.forEach(d=>ul.appendChild(el("li",`${d.appliance}: ${d.what} (${d.when}${d.seasonal?", ideally "+d.seasonal:""}). Meanwhile: ${d.diy}.`))); b.appendChild(ul); }
+  if(plan.nothing_needed_for.length){ b.appendChild(el("h3","No paid service needed")); const ul=el("ul"); plan.nothing_needed_for.forEach(d=>ul.appendChild(el("li",`${d.appliance}: ${d.reason}. Do it yourself: ${d.diy}.`))); b.appendChild(ul); }
+  if(extraNote) b.appendChild(el("p",extraNote));
+  b.appendChild(el("p",plan.rule,"note"));
+}
+function renderText(id, paras){ const b=$(id); b.textContent=""; (Array.isArray(paras)?paras:[paras]).filter(Boolean).forEach(p=>b.appendChild(el("p",p))); }
+function renderList(id, items, empty){ const b=$(id); b.textContent=""; if(items&&items.length) list(b,items); else b.appendChild(el("p",empty,"note")); }
+
+// ---------- Fallback (no AI available): tools only ----------
+function runWithoutAI(f){
+  trace("AI assistant not available here, so AfterFix used its built-in tools only.");
+  const pr=price_reference({appliance:f.appliance, work_text:f.work}); trace("→ price_reference "+JSON.stringify({appliance:f.appliance}) +" → "+pr.matched_items.length+" items");
+  const w=warranty_card({service_date:f.service_date, warranty_days:f.warranty_days}); trace("→ warranty_card → expires "+w.expires_on);
+  const plan=f.home.length? home_care_due({home:f.home}) : null; if(plan) trace("→ home_care_due → "+plan.due_in_90_days.length+" due");
+  renderText("explainBody",["You told us: "+(f.work||"(no details)")+". Turn on the AI assistant for a plain-words explanation."]);
+  renderPrice(pr,f.paid); renderWarranty(w,["The original problem comes back","New noise, smell, leak or error code that wasn't there before"]);
+  renderList("watchBody",["If you smell gas or burning, see sparks, or a switch keeps tripping, switch off at the plug or MCB and call a professional.","Check that the original problem is gone on day 1, day 3 and day 7.","Note any new noise, leak, smell or error code.","Raise a warranty claim before "+w.expires_on+" if anything returns."]);
+  renderPlan(plan); renderList("askBody",[],"Turn on the AI assistant for tailored questions.");
+}
+
+// ---------- AI run ----------
+let sample=null, busy=false;
+const SYSTEM = `You are AfterFix, a calm, honest after-service companion for Indian households. The customer just had a home repair or appliance service.
+Goals: help them feel confident the job was right and the price fair, know their warranty, know what to watch for, and know what their home actually needs in the next 90 days.
+Rules:
+- Use the tools for facts: call price_reference for price judgement, warranty_card for dates, home_care_due if the customer listed appliances. Never invent prices or dates.
+- Never recommend booking a service the tools don't show as due. If nothing is due, say so plainly. Do not upsell.
+- Don't name or blame any company. Don't claim the technician cheated; say what to ask instead.
+- Plain English, short sentences, no jargon without a gloss. Indian context (₹, metros).
+- You cannot book, message anyone, or act on any account. Don't offer to.
+- Safety: never suggest opening or repairing an appliance yourself. The watch list must include: if you smell gas or burning, see sparks, or a switch keeps tripping, switch the appliance off at the plug or MCB and call a professional.
+Return ONLY a JSON object, no prose around it, with keys:
+{"explanation":[2-4 short paragraphs on what was likely done and why it fixes the problem, and whether the listed work fits the symptom],
+"price_verdict":"1-2 sentences using the tool ranges",
+"warranty_symptoms":["3-5 specific signs the fix failed, for this appliance"],
+"watch_list":["4-6 concrete checks for days 1-7, each with when to do it"],
+"care_note":"one sentence on the 90-day plan, or empty string",
+"questions":["2-4 polite questions to ask the provider if something seems off"]}`;
+
+async function runAI(f){
+  const tools = [
+    {name:"price_reference", description:"Look up indicative public price-guide ranges in INR for the items in the job. Pass the appliance code and the customer's description of work done.", inputSchema:{type:"object",properties:{appliance:{type:"string",enum:Object.keys(APP_LABEL)},work_text:{type:"string"}},required:["appliance","work_text"]},
+      execute:(i)=>{ const r=price_reference(i); trace("→ price_reference("+i.appliance+") → "+(r.matched_items.map(m=>m.item).join(", ")||"no match")); state.price=r; return r; }},
+    {name:"warranty_card", description:"Compute the warranty expiry date, days left and how to claim.", inputSchema:{type:"object",properties:{service_date:{type:"string"},warranty_days:{type:"number"}},required:["service_date","warranty_days"]},
+      execute:(i)=>{ const r=warranty_card(i); trace("→ warranty_card("+i.warranty_days+" days) → expires "+r.expires_on); state.warranty=r; return r; }},
+    {name:"home_care_due", description:"Given the customer's appliances and months since last service, return what is due in the next 90 days and what needs nothing.", inputSchema:{type:"object",properties:{home:{type:"array",items:{type:"object",properties:{appliance:{type:"string"},months_since_service:{type:"number"}}}}},required:["home"]},
+      execute:(i)=>{ const r=home_care_due(i); trace("→ home_care_due("+(i.home||[]).length+" appliances) → "+r.due_in_90_days.length+" due, "+r.nothing_needed_for.length+" need nothing"); state.plan=r; return r; }}
+  ];
+  const state={};
+  const input = `Today: ${todayISO()}\nCustomer's job:\n${JSON.stringify({appliance:f.appliance, appliance_label:f.appliance_label, city:f.city, problem_before:f.problem, work_done:f.work, amount_paid_inr:f.paid, service_date:f.service_date, warranty_days:f.warranty_days, worry:f.worry})}\nCustomer's home appliances (months since last service, -1 = unknown): ${JSON.stringify(f.home)}`;
+  trace("Assistant started. It decides which tools to use.");
+  const res = await sample(SYSTEM+"\n\n"+input, {tools, modelTier:"default"});
+  let out=null; const txt=(res&&res.text)||"";
+  try{ out=JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}")+1)); }catch(e){ out=null; }
+  if(!state.price){ state.price=price_reference({appliance:f.appliance, work_text:f.work}); trace("(price table shown from built-in lookup)"); }
+  if(!state.warranty){ state.warranty=warranty_card({service_date:f.service_date,warranty_days:f.warranty_days}); }
+  if(!state.plan && f.home.length){ state.plan=home_care_due({home:f.home}); }
+  trace("Assistant finished.");
+  if(!out){ renderText("explainBody",[txt||"The assistant didn't return an answer."]); renderPrice(state.price,f.paid); renderWarranty(state.warranty,[]); renderList("watchBody",[],"—"); renderPlan(state.plan); renderList("askBody",[],"—"); return; }
+  renderText("explainBody", out.explanation);
+  renderPrice(state.price, f.paid, out.price_verdict);
+  renderWarranty(state.warranty, out.warranty_symptoms);
+  renderList("watchBody", out.watch_list, "Nothing specific to watch.");
+  renderPlan(state.plan, out.care_note);
+  renderList("askBody", out.questions, "No questions needed.");
+}
+
+async function go(){
+  if(busy) return; const f=readForm();
+  if(!f.work && !f.problem){ $("status").textContent="Add what the problem was or what was done first."; return; }
+  busy=true; $("go").disabled=true; $("status").textContent="Working on your report…"; traceLines=[]; $("trace").textContent="";
+  $("results").classList.remove("hidden"); $("fbmsg").textContent="";
+  try{
+    lastReport={appliance:f.appliance, ai:!!sample, home_count:f.home.length};
+    if(sample) await runAI(f); else runWithoutAI(f);
+    $("status").textContent="";
+  }catch(e){
+    const code=e&&e.code;
+    if(code==="not_granted"){ sample=null; $("status").textContent="AI assistant not allowed, so showing the tools-only report."; runWithoutAI(f); }
+    else if(code==="rate_limited"){ $("status").textContent="Too many requests right now. Showing the tools-only report; try again in a minute."; runWithoutAI(f); }
+    else { $("status").textContent="Something went wrong with the assistant. Showing the tools-only report."; runWithoutAI(f); }
+  }finally{ busy=false; $("go").disabled=false; $("results").scrollIntoView({behavior:"smooth"}); }
+}
+
+$("go").addEventListener("click", go);
+$("example").addEventListener("click", ()=>{
+  $("appliance").value="ac_split"; $("city").value="Bengaluru";
+  $("problem").value="AC was running but not cooling properly, some water dripping from the indoor unit";
+  $("work").value="Gas refill R32, capacitor replaced, jet cleaning of indoor unit";
+  $("paid").value="4600"; $("date").value=todayISO(); $("wdays").value="30"; $("worry").value="Was the gas refill really needed?";
+  ["ac_split","ro","refrigerator","washing_machine"].forEach(k=>$("has_"+k).checked=true);
+  $("last_ac_split").value="0"; $("last_ro").value="6"; $("last_refrigerator").value="-1"; $("last_washing_machine").value="-1";
+});
+let db=null, user=null, fbBusy=false;
+document.querySelectorAll("[data-fb]").forEach(b=>b.addEventListener("click", async ()=>{
+  if(fbBusy) return; fbBusy=true;
+  const v=b.dataset.fb;
+  const entry=Object.assign({}, lastReport, {answer:v, comment:$("fbtext").value.trim().slice(0,500), tools_used: traceLines.filter(l=>l.startsWith("→")).map(l=>l.split("(")[0].replace("→","").trim()), t:new Date().toISOString()});
+  try{ const k="afterfix_fb"; const a=JSON.parse(localStorage.getItem(k)||"[]"); a.push(entry); localStorage.setItem(k,JSON.stringify(a)); }catch(e){}
+  let saved=false;
+  try{
+    if(db && user){ const id=await user.id(); const ref=db.doc("feedback/"+id); const snap=await ref.get();
+      const prev = snap.exists && Array.isArray(snap.data().entries) ? snap.data().entries.slice(-19) : [];
+      await ref.set({entries: prev.concat([entry]), updated: entry.t}); saved=true; }
+  }catch(e){ saved=false; }
+  $("fbmsg").textContent = (v==="yes"? "Thanks. Glad it helped." : "Thanks, that helps us improve it.") + (saved? " Saved." : "");
+  fbBusy=false;
+}));
+(async()=>{ try{ if(window.claude && claude.use){ db = await claude.use("db"); user = await claude.use("user"); } }catch(e){ db=null; } })();
+
+(async()=>{ try{ if(window.claude && claude.use){ sample = await claude.use("sample"); } }catch(e){ sample=null; }
+  if(!sample) $("status").textContent="This copy uses the built-in tools only. For the full AI version open https://claude.ai/artifact/HMeXEGk9nDFzd4rVF2RphH"; })();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+cat,category,n,theme,label,share
+CL,Cleaning & pest,48,GOOD,Good professional / job,27.1
+CL,Cleaning & pest,48,REL,Booking reliability (cancel / no-show / reschedule),22.9
+CL,Cleaning & pest,48,QLT,Workmanship / competence,12.5
+CL,Cleaning & pest,48,SCOPE,Unclear scope (what is included),10.4
+CL,Cleaning & pest,48,DMG,Damage / safety,10.4
+CL,Cleaning & pest,48,PRC,"Price, fees & surge",6.2
+CL,Cleaning & pest,48,PRO,Can't get the same professional again,2.1
+CL,Cleaning & pest,48,CNV,Convenience / one-stop,2.1
+CL,Cleaning & pest,48,CMP,Switched to a competitor app,2.1
+CL,Cleaning & pest,48,ROUT,Planned / recurring use,2.1
+CL,Cleaning & pest,48,OFF,Went to local / direct provider,2.1
+AP,Appliance repair & AC,45,QLT,Workmanship / competence,22.2
+AP,Appliance repair & AC,45,WAR,Fix did not last / warranty friction,20.0
+AP,Appliance repair & AC,45,UPS,Upselling & over-diagnosis,11.1
+AP,Appliance repair & AC,45,PRC,"Price, fees & surge",11.1
+AP,Appliance repair & AC,45,GOOD,Good professional / job,11.1
+AP,Appliance repair & AC,45,REL,Booking reliability (cancel / no-show / reschedule),8.9
+AP,Appliance repair & AC,45,OFF,Went to local / direct provider,6.7
+AP,Appliance repair & AC,45,SUP,"Support unreachable (AI bot, no human)",4.4
+AP,Appliance repair & AC,45,DMG,Damage / safety,4.4
+RP,Plumbing / electrical / carpentry,25,PRC,"Price, fees & surge",40.0
+RP,Plumbing / electrical / carpentry,25,GOOD,Good professional / job,16.0
+RP,Plumbing / electrical / carpentry,25,REL,Booking reliability (cancel / no-show / reschedule),12.0
+RP,Plumbing / electrical / carpentry,25,QLT,Workmanship / competence,8.0
+RP,Plumbing / electrical / carpentry,25,UPS,Upselling & over-diagnosis,8.0
+RP,Plumbing / electrical / carpentry,25,WAR,Fix did not last / warranty friction,4.0
+RP,Plumbing / electrical / carpentry,25,OFF,Went to local / direct provider,4.0
+RP,Plumbing / electrical / carpentry,25,OTH,Other,4.0
+RP,Plumbing / electrical / carpentry,25,CNV,Convenience / one-stop,4.0
+BE,"Salon, spa & massage",25,GOOD,Good professional / job,24.0
+BE,"Salon, spa & massage",25,REL,Booking reliability (cancel / no-show / reschedule),20.0
+BE,"Salon, spa & massage",25,QLT,Workmanship / competence,20.0
+BE,"Salon, spa & massage",25,PRC,"Price, fees & surge",12.0
+BE,"Salon, spa & massage",25,PRO,Can't get the same professional again,12.0
+BE,"Salon, spa & massage",25,OTH,Other,4.0
+BE,"Salon, spa & massage",25,SCOPE,Unclear scope (what is included),4.0
+BE,"Salon, spa & massage",25,DMG,Damage / safety,4.0
+IH,InstaHelp (excluded from anchor),116,REL,Booking reliability (cancel / no-show / reschedule),31.0
+IH,InstaHelp (excluded from anchor),116,PRC,"Price, fees & surge",10.3
+IH,InstaHelp (excluded from anchor),116,PKG,Prepaid pack unusable,10.3
+IH,InstaHelp (excluded from anchor),116,PRO,Can't get the same professional again,9.5
+IH,InstaHelp (excluded from anchor),116,GOOD,Good professional / job,9.5
+IH,InstaHelp (excluded from anchor),116,CMP,Switched to a competitor app,7.8
+IH,InstaHelp (excluded from anchor),116,QLT,Workmanship / competence,7.8
+IH,InstaHelp (excluded from anchor),116,SCOPE,Unclear scope (what is included),4.3
+IH,InstaHelp (excluded from anchor),116,OTH,Other,2.6
+IH,InstaHelp (excluded from anchor),116,CNV,Convenience / one-stop,1.7
+IH,InstaHelp (excluded from anchor),116,DMG,Damage / safety,0.9
+IH,InstaHelp (excluded from anchor),116,SUP,"Support unreachable (AI bot, no human)",0.9
+IH,InstaHelp (excluded from anchor),116,OFF,Went to local / direct provider,0.9
+IH,InstaHelp (excluded from anchor),116,APP,App bugs & UX,0.9
+IH,InstaHelp (excluded from anchor),116,ROUT,Planned / recurring use,0.9
+IH,InstaHelp (excluded from anchor),116,NEED,Need-driven / backup use,0.9
+NV,Native products,24,QLT,Workmanship / competence,20.8
+NV,Native products,24,WAR,Fix did not last / warranty friction,20.8
+NV,Native products,24,SUP,"Support unreachable (AI bot, no human)",16.7
+NV,Native products,24,GOOD,Good professional / job,12.5
+NV,Native products,24,REL,Booking reliability (cancel / no-show / reschedule),8.3
+NV,Native products,24,APP,App bugs & UX,8.3
+NV,Native products,24,DMG,Damage / safety,4.2
+NV,Native products,24,UPS,Upselling & over-diagnosis,4.2
+NV,Native products,24,SCOPE,Unclear scope (what is included),4.2
+GEN,Not specified,195,REL,Booking reliability (cancel / no-show / reschedule),21.0
+GEN,Not specified,195,GOOD,Good professional / job,20.5
+GEN,Not specified,195,SUP,"Support unreachable (AI bot, no human)",13.3
+GEN,Not specified,195,PRC,"Price, fees & surge",12.3
+GEN,Not specified,195,APP,App bugs & UX,9.2
+GEN,Not specified,195,OTH,Other,7.7
+GEN,Not specified,195,QLT,Workmanship / competence,4.1
+GEN,Not specified,195,TRU,Trust & peace of mind,3.6
+GEN,Not specified,195,SCOPE,Unclear scope (what is included),2.1
+GEN,Not specified,195,CNV,Convenience / one-stop,2.1
+GEN,Not specified,195,CMP,Switched to a competitor app,1.5
+GEN,Not specified,195,PRO,Can't get the same professional again,1.0
+GEN,Not specified,195,WAR,Fix did not last / warranty friction,0.5
+GEN,Not specified,195,NEED,Need-driven / backup use,0.5
+GEN,Not specified,195,ROUT,Planned / recurring use,0.5

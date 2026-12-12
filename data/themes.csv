@@ -1,0 +1,19 @@
+theme,label,driver,lever,as_sampled,recent_mix,lifetime_mix
+GOOD,Good professional / job,Choose,+ Strength,17.9,41.8,65.0
+REL,Booking reliability (cancel / no-show / reschedule),Choose,Ops: availability,18.4,8.9,2.9
+PRC,"Price, fees & surge",Choose,Pricing (out of scope),12.2,8.4,4.8
+SUP,"Support unreachable (AI bot, no human)",Choose,Ops: support,10.8,6.6,1.4
+QLT,Workmanship / competence,Choose,Ops: quality,9.2,4.4,1.3
+TRU,Trust & peace of mind,Choose,+ Strength,1.4,3.1,4.9
+SCOPE,Unclear scope (what is included),Choose,Post-service confidence,4.7,3.1,3.5
+UPS,Upselling & over-diagnosis,Choose,Post-service confidence,2.2,2.9,0.4
+CNV,Convenience / one-stop,Choose,+ Strength,1.9,2.6,4.0
+WAR,Fix did not last / warranty friction,Choose,Post-service confidence,3.3,2.5,0.3
+APP,App bugs & UX,Choose,App quality,6.1,2.4,1.2
+PKG,Prepaid pack unusable,Choose,Ops: availability,3.6,2.2,0.4
+ROUT,Planned / recurring use,Remember,Need recognition & timing,0.5,1.5,2.4
+DMG,Damage / safety,Choose,Ops: quality,0.7,1.1,0.1
+OFF,Went to local / direct provider,Choose,Cross-category trust,0.7,1.1,0.1
+PRO,Can't get the same professional again,Choose,Continuity with a trusted pro,1.7,0.9,0.4
+CMP,Switched to a competitor app,Choose,Ops: availability,0.4,0.1,0.2
+NEED,Need-driven / backup use,Need,Need recognition & timing,0,0,0

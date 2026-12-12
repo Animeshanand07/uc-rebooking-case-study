@@ -1,0 +1,8 @@
+rank,area,prev_recent,prev_lifetime,share_lapsing,share_loyal_at_risk,churn_link,solvable,score,note
+1,"Post-service confidence: ""Was it fixed right, at a fair price, and what if it comes back?""",8.6,4.1,9.1,4.4,1.06,0.9,58.9,"Customer can be told what was done, what parts typically cost, and how to use the warranty, without touching price or pro rules."
+2,"Booking reliability (cancellations, no-shows, unusable packs)",11.3,3.5,30.3,44.4,1.14,0.2,15.8,"Biggest complaint, but fixing it is supply/ops (pro management), outside the brief."
+3,"Support access (AI bot, no human)",6.6,1.4,4.5,2.2,0.66,0.3,9.9,Ops decision; a customer-side tool can only route people better.
+4,Need recognition & timing: knowing when the next service is due,1.5,2.4,0.0,0.0,0.0,0.9,8.7,Almost invisible in reviews (silent-churn bias); management calls frequency the core lever. Must be validated in interviews.
+5,Price & fees,8.4,4.8,18.2,20.0,1.53,0.1,8.4,Explicitly out of scope (no pricing changes).
+6,"Cross-category trust: ""Good for cleaning, I go local for repairs""",1.1,0.1,9.1,6.7,7.26,0.7,6.4,Trust earned in one category does not transfer; repairs/appliances leak to the local technician.
+7,Continuity: rebooking a professional they already trust,0.9,0.4,0.0,6.7,0.0,0.5,1.6,"Customer-side memory of ""my pro"" is possible; availability itself is supply-side."
