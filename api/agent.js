@@ -27,11 +27,29 @@ export default async function handler(req, res) {
       execute: (i) => { const r = home_care_due(i); trace.push("→ home_care_due(" + (i.home || []).length + " appliances) → " + r.due_in_90_days.length + " due, " + r.nothing_needed_for.length + " need nothing"); state.plan = r; return r; } },
   ];
   const user = `Today: ${todayISO()}\nCustomer's job:\n${JSON.stringify({ appliance: f.appliance, appliance_label: APP_LABEL[f.appliance], city: f.city, problem_before: f.problem, work_done: f.work, amount_paid_inr: f.paid, service_date: f.service_date, warranty_days: f.warranty_days, worry: f.worry })}\nCustomer's home appliances (months since last service, -1 = unknown): ${JSON.stringify(f.home)}`;
+  let text = "", firstError = null;
   try {
-    const { text } = await runAgent({ system: SYSTEM, user, tools });
-    trace.push("Assistant finished.");
-    res.status(200).json({ report: parseJSON(text || ""), text, state, trace });
+    ({ text } = await runAgent({ system: SYSTEM, user, tools }));
   } catch (e) {
-    res.status(e.status === 503 ? 503 : 502).json({ error: e.message, trace });
+    if (e.status === 503) return res.status(503).json({ error: e.message, trace });
+    firstError = e.message || String(e);
+    trace.push("Tool calling failed (" + firstError.slice(0, 160) + "). Retrying with the tools run first.");
   }
+  let report = parseJSON(text || "");
+  if (!report) {
+    // Fallback: run the tools in code, then ask the model to write the report from their results.
+    try {
+      if (!state.price) { state.price = price_reference({ appliance: f.appliance, work_text: f.work }); trace.push("→ price_reference(" + f.appliance + ") run directly"); }
+      if (!state.warranty) { state.warranty = warranty_card({ service_date: f.service_date, warranty_days: f.warranty_days }); trace.push("→ warranty_card run directly"); }
+      if (!state.plan && f.home.length) { state.plan = home_care_due({ home: f.home }); trace.push("→ home_care_due run directly"); }
+      const user2 = user + "\n\nTool results already looked up for you (do not call tools):\n" + JSON.stringify(state) + "\n\nReply with the JSON object only.";
+      ({ text } = await runAgent({ system: SYSTEM, user: user2, tools: [] }));
+      report = parseJSON(text || "");
+    } catch (e) {
+      trace.push("AI error: " + String(e.message || e).slice(0, 200));
+      return res.status(502).json({ error: String(e.message || e), first_error: firstError, trace });
+    }
+  }
+  trace.push("Assistant finished.");
+  res.status(200).json({ report, text, state, trace });
 }

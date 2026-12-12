@@ -355,7 +355,7 @@ let server=false;
 async function runServer(f){
   const r = await fetch("../api/agent",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(f)});
   const j = await r.json().catch(()=>({}));
-  if(!r.ok) throw {code: r.status===429?"rate_limited":"server", message:j.error};
+  if(!r.ok){ (j.trace||[]).forEach(trace); throw {code: r.status===429?"rate_limited":"server", message:j.error||("HTTP "+r.status)}; }
   (j.trace||[]).forEach(trace);
   const st=j.state||{}, out=j.report;
   const price = st.price || price_reference({appliance:f.appliance, work_text:f.work});
@@ -372,13 +372,15 @@ async function go(){
   $("results").classList.remove("hidden"); $("fbmsg").textContent="";
   try{
     lastReport={appliance:f.appliance, ai:!!(sample||server), home_count:f.home.length};
+    if(!sample && !server){ try{ const h=await (await fetch("../api/health")).json(); server=!!(h&&h.ai); }catch(e){} }
+    lastReport.ai=!!(sample||server);
     if(sample) await runAI(f); else if(server) await runServer(f); else runWithoutAI(f);
     $("status").textContent="";
   }catch(e){
     const code=e&&e.code;
     if(code==="not_granted"){ sample=null; $("status").textContent="AI assistant not allowed, so showing the tools-only report."; runWithoutAI(f); }
     else if(code==="rate_limited"){ $("status").textContent="Too many requests right now. Showing the tools-only report; try again in a minute."; runWithoutAI(f); }
-    else { $("status").textContent="Something went wrong with the assistant. Showing the tools-only report."; runWithoutAI(f); }
+    else { const m=(e&&e.message)?String(e.message).slice(0,200):""; $("status").textContent="Something went wrong with the assistant"+(m?" ("+m+")":"")+". Showing the tools-only report."; if(m) trace("Error: "+m); runWithoutAI(f); }
   }finally{ busy=false; $("go").disabled=false; $("results").scrollIntoView({behavior:"smooth"}); }
 }
 
