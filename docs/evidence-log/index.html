@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Evidence Log</title><style>body{font:17px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2a26;background:#fff;max-width:900px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:Cambria,Georgia,serif;color:#17463a;font-size:32px;line-height:1.2}h2{font-family:Cambria,Georgia,serif;color:#17463a;margin-top:36px;border-top:1px solid #e3ebe8;padding-top:20px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}th,td{border:1px solid #dde6e2;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef5f2}
+pre{background:#f4f7f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:14px}a{color:#0f6b55}nav{font-size:15px;margin-bottom:18px}nav a{margin-right:14px}
+:root{color-scheme:light}</style></head><body><nav><a href="../../">Home</a><a href="../../engine/">Discovery engine</a><a href="../../afterfix/">AfterFix MVP</a><a href="../problem/">Problem and metrics</a><a href="../evidence-log/">AI Evidence Log</a></nav><h1>UC Rebooking: AI Evidence Log</h1>
+<p>Dec 10, 2026 · Evidence for the AI discovery engine and the AfterFix MVP</p>
+<p>Links: <a href="https://uc-rebooking-case-study.vercel.app/">Project home</a> · <a href="https://uc-rebooking-case-study.vercel.app/engine/">Discovery engine</a> · <a href="https://uc-rebooking-case-study.vercel.app/afterfix/">AfterFix MVP (live)</a> · <a href="https://github.com/Animeshanand07/uc-rebooking-case-study">Code and data</a></p>
+<h2>1. Sources and volume analysed</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>How it was collected</th>
+<th>Volume</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play Store reviews of the app</td>
+<td>Read from the public reviews page in a browser, newest and most relevant sorts. No reviewer names kept</td>
+<td>3,018 reviews (2,040 newest, 30 Oct to 6 Dec 2026, plus most relevant)</td>
+<td>Keyword pass on all 3,018; 420 sampled for labelling</td>
+</tr>
+<tr>
+<td>Play Store all-time star mix</td>
+<td>Public listing</td>
+<td>About 2.15 million ratings (5★ 1,853,934; 4★ 200,638; 3★ 24,073; 2★ 8,667; 1★ 60,579)</td>
+<td>Reweighting to correct negativity bias</td>
+</tr>
+<tr>
+<td>Trustpilot reviews</td>
+<td>Public review pages in a browser</td>
+<td>72 collected, 63 unique</td>
+<td>Labelled in full</td>
+</tr>
+<tr>
+<td>Q2 FY27 shareholder letter and earnings call</td>
+<td>Public investor relations documents</td>
+<td>1 letter, 1 call</td>
+<td>Repeat share of NTV, retention, InstaHelp funnel</td>
+</tr>
+<tr>
+<td>Public repair price guides (MVP)</td>
+<td>India TV News AC cost guide (Mar 2026), NoBroker Bengaluru price list, Mannubhai RO cost guide</td>
+<td>3 pages, 55 price items</td>
+<td>AfterFix price tool</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labelled: 479 items</strong> (420 Play Store and 59 usable Trustpilot). For each star rating, the Play Store sample is half random and half "signal-rich": reviews that mention a local technician, another app, quitting, a first booking or a repeat booking. Only the random half is used for prevalence, after reweighting to the real star mix. The signal-rich half is used to read the reasons of people who left.</p>
+<p><strong>Keyword pass on all 3,018 reviews</strong> (proxies for silent churn): competitor app 88, reminders or notifications 64, quitting 61, local or direct provider 49, first-time 32, same professional 22.</p>
+<p><strong>Could not collect:</strong> Reddit (blocked on every route), YouTube comments (no API key), MouthShut and consumer complaint forums. The App Store was not collected. The engine therefore leans on Play Store voices.</p>
+<h2>2. Golden set: 20 hand-labelled items</h2>
+<p><strong>How it was built.</strong> 20 Play Store reviews, 4 per star rating, drawn from the random stratum with a fixed seed. The human labeller fills the "Label here" sheet of golden_set_20.xlsx without opening the engine's labels, using the same codebook (category, sentiment, return intent, user type, primary theme, alternative signal). The "Agreement" sheet then computes agreement per field.</p>
+<p><strong>Result: the human and the engine agreed on 39 of 58 labels (67%).</strong> The human labelled three fields: sentiment, whether the customer will book again, and the main reason. The main reasons were written in words, then mapped to the codebook by Claude; each mapping is recorded in the notes column of golden_set_20.xlsx. Two reasons weren't usable: one described a different situation from the review, and one was left blank. Category, user type and alternative signal were not hand-labelled.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Labelled by hand</th>
+<th>Engine agreed</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentiment</td>
+<td>20</td>
+<td>16</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>Main reason (theme)</td>
+<td>18</td>
+<td>15</td>
+<td>83%</td>
+</tr>
+<tr>
+<td>Will they book again</td>
+<td>20</td>
+<td>8</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>All three fields</td>
+<td>58</td>
+<td>39</td>
+<td>67%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where it failed.</strong> Return intent is the clear weak spot. All 12 disagreements go the same way: the engine said "unclear" where the human read a clear yes or no. Four happy 5-star reviews were read by the human as "will book again", and the engine marked them unclear. Several 1-star complaints, such as a no-show or an expired prepaid pack, were read by the human as "won't book again". The codebook only allows Y or N when the customer says it outright, so the engine follows the rule and the human reads intent. This means return-intent counts in the dashboard are a lower bound. Sentiment disagreements (4) are all borderline mixed-versus-negative calls. On theme, the 3 misses are reviews with two reasons: overcharging versus going to a local electrician, price versus poor work, and praise versus a small price complaint. The engine and the human picked different halves.</p>
+<p><strong>What was changed as a result.</strong> The "lapsing" group, which is built from "won't book again" and alternative signals, is treated as a conservative subset: it misses customers who imply they are leaving without saying it. The next version of the codebook would add "implied yes" and "implied no" codes.</p>
+<p><strong>Weak spots predicted before the human labels (all three were confirmed).</strong> A second read of the engine's 20 labels against the full review text, done before the human labels, flags these as the weak spots to check:</p>
+<ul>
+<li><strong>Return intent is too cautious.</strong> The engine marked "unclear" on 17 of 20. At least two say outright that they won't use it again: P1537 ("not worth it… please go to your local elec") and arguably P1885 (a no-show, then support didn't reply). Under-calling "won't return" understates churn reasons, so return-intent counts in the dashboard are a lower bound.</li>
+<li><strong>Theme when two reasons appear.</strong> P1537 is labelled "went to a local provider", but the reason that drove it is overcharging. P2544 ("very good service, rates are slightly higher") is labelled generic praise, though price is the only specific point it makes. The codebook says to pick the reason that decided behaviour, and the engine leans towards the more visible action.</li>
+<li><strong>Category from thin text.</strong> P655 ("instead of 1 hr standard service, you provide only 45 minutes") is labelled InstaHelp, but it could equally be a salon or massage booking. P200 (door lock install) is labelled as a repair job when it could be the lock product line.</li>
+<li><strong>Generic praise and complaints are easy.</strong> Five-star "good professional" reviews and one-line complaints are labelled confidently and are probably right; they also carry the least insight.</li>
+</ul>
+<p>The full 20 rows, review text and engine labels are in golden_set_20.xlsx in the discovery engine files.</p>
+<h2>3. Where AI output was rejected or corrected</h2>
+<p><strong>1. The engine's first headline, "fix booking reliability", was rejected.</strong> On raw counts, cancellations, no-shows and reschedules were the biggest theme by far, and the first summary named reliability as the opportunity. That was wrong for this brief for two reasons. Raw counts are dominated by 1-star reviews, which are about 3% of real ratings. And reliability is fixed with supply and operations, which the brief rules out. The fix: reweight the random sample to the real star mix, score each theme on prevalence × link to leaving × solvability from the customer's side, and read only reviews that show a customer going elsewhere. Post-service confidence then ranked first (score 58.9 against 15.8 for reliability).</p>
+<p><strong>2. "Need and Remember barely matter" was rejected.</strong> Only 2.4% of reweighted reviews mention planned or recurring use, and an early reading treated those branches as small. Absence from reviews is exactly the silent-churn bias the brief warns about: people who simply forget or never need UC again don't write reviews. These branches were marked as unknown, kept in the metric tree, and covered by the 90-day home care plan in the MVP rather than dropped.</p>
+<p><strong>3. AI-extracted price ranges were corrected before going into the MVP.</strong> The page summaries used to build the price table had problems. One source gave two different ranges for the same window AC deep clean (₹700–1,200 and ₹1,000–1,500); the table uses the full span, ₹700–1,500, instead of picking one. Another source said it doesn't publish prices, so it was dropped. The NoBroker list gave a "listing" price and a lower "table" price for the same service, so both ends were kept as a range. Claude is also not allowed to state prices from its own knowledge in AfterFix: every price comes from the price tool, with its source.</p>
+<p><strong>4. The live labeller's return-intent call was rejected during deployment testing.</strong> The deployed review labeller (an open model served through Groq) was given: "AC repair guy charged 3500 for gas, local mechanic does it for 2000. Will call him next time." It labelled the theme correctly as price, but marked return intent as "will book again: Y". The customer is saying they will call the local mechanic instead, so the right label is N. This is the same weak spot the golden set found (return intent), in the opposite direction. Return-intent labels from the live labeller are therefore shown as a guide, not used in any metric.</p>
+<p><strong>5. The first deployed AI model failed and was replaced.</strong> The deployed AfterFix first pointed at a Groq model that had been retired, so every AI call failed and the page fell back to its tools-only report. The server now checks which models the key can use and picks a live one (openai/gpt-oss-120b on 13 Dec 2026). When the AI's tool calling fails, the server runs the three tools itself and asks the model to write the report from their results, so prices still come only from the price tool.</p>
+<h2>4. Other checks and known limits</h2>
+<ul>
+<li><strong>One fixed codebook.</strong> Every item was labelled with the same prompt and codes (pipeline/prompt.md). classify.py replays it through the Claude API, so anyone with a key can reproduce the labels.</li>
+<li><strong>Who did the labelling.</strong> The build environment had no API key, so Claude labelled the 479 items in the working session using that exact prompt, instead of through the script. The golden set is the check on this.</li>
+<li><strong>Bias handling.</strong> Negativity bias: reweighting to the all-time and recent star mix. Silent churn: the keyword pass for leaving signals, a separate read of happy reviewers who still mention going elsewhere, and treating missing themes as unknown rather than small.</li>
+<li><strong>MVP checks.</strong> The three AfterFix tools were tested on a worked example (split AC: gas refill R32, capacitor, jet clean, ₹4,600 paid). It matched three price items (₹3,700–6,200 combined), gave the right 30-day expiry, and returned "nothing needed" for appliances not yet due. Every report shows which tools the AI called. On 13 Dec 2026 the deployed version was tested end to end on the same example: the model called all three tools, judged ₹4,600 as within the ₹3,700–6,200 range, and wrote a watch list and warranty signs.</li>
+<li><strong>Limits.</strong> No Reddit, YouTube or App Store data. Play Store reviews carry no city, so the city analysis is thin. No interviews were done, so nothing here is validated by talking to customers yet.</li>
+</ul></body></html>

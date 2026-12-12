@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metric breakdown and problem definition</title><style>body{font:17px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2a26;background:#fff;max-width:900px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:Cambria,Georgia,serif;color:#17463a;font-size:32px;line-height:1.2}h2{font-family:Cambria,Georgia,serif;color:#17463a;margin-top:36px;border-top:1px solid #e3ebe8;padding-top:20px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}th,td{border:1px solid #dde6e2;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef5f2}
+pre{background:#f4f7f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:14px}a{color:#0f6b55}nav{font-size:15px;margin-bottom:18px}nav a{margin-right:14px}
+:root{color-scheme:light}</style></head><body><nav><a href="../../">Home</a><a href="../../engine/">Discovery engine</a><a href="../../afterfix/">AfterFix MVP</a><a href="../problem/">Problem and metrics</a><a href="../evidence-log/">AI Evidence Log</a></nav><h1>UC Rebooking: Metric Breakdown and Problem Definition</h1>
+<p>Dec 8, 2026 · Nextleap case study, Parts 2, 4, 5, 6, 7 and 8</p>
+<h2>Summary</h2>
+<p>A customer rebooks within 90 days only if four things happen in order: a home need arises (<strong>Need</strong>), Urban Company comes to mind (<strong>Remember</strong>), they pick UC over the local technician or another app (<strong>Choose</strong>), and the booking completes cleanly (<strong>Complete</strong>). The product can influence Remember and Choose from the customer's side. Need is mostly set by the home and the season, and Complete is supply and operations, which the brief rules out.</p>
+<p>The discovery engine shows Choose is where customers are lost, and the biggest customer-side cause comes after a repair job. Customers can't judge whether the diagnosis, the parts and the price were right, or how to use the warranty. That doubt sends their next need, often in a different category, to the neighbourhood technician.</p>
+<p><strong>Problem in one line:</strong> after an appliance or home-repair booking, metro customers are left with no way to judge whether the job was done right and fairly priced, so the next time something in the home needs doing they call the local technician instead of rebooking UC.</p>
+<h2>Part 2 at a glance</h2>
+<pre><code>Rebook within 90 days
+ = P(Need)          a home need arises in 90 days        (home, season)
+ x P(Remember|Need) UC comes to mind at that moment      (product can move)
+ x P(Choose UC|Remember) UC beats the local technician   (product can move: FOCUS)
+ x P(Valid completion|Choose) booked and done cleanly    (supply and ops: out of scope)
+</code></pre>
+<p>The rebook rate is the product of four branches. The highlighted branch, Choose, is the one a customer-side product can move without touching price or how professionals are managed.</p>
+<h2>Part 2: the four branches and what the product can move</h2>
+<p>For a customer whose anchor booking (first completed core-category booking in the month, InstaHelp excluded) is done, the chance of a valid second booking within 90 days is a chain of conditional probabilities:</p>
+<pre><code class="language-latex">\text{Rebook}_{90} = P(\text{Need}) \times P(\text{Remember} \mid \text{Need}) \times P(\text{Choose UC} \mid \text{Remember}) \times P(\text{Valid completion} \mid \text{Choose})
+</code></pre>
+<p>Need splits into a same-category need (the AC again, the next salon visit) and a different-category need (a plumber after an AC job). In a 90-day window most repair customers have no same-category need, so for them the rebook has to come from cross-category trust.</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Customer behaviour behind it</th>
+<th>Can the customer-side product move it?</th>
+<th>How to measure from customers or public data</th>
+<th>Discovery engine evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Need: a need arises within 90 days</td>
+<td>Home and season create needs: AC before summer, deep clean before festivals, salon every 3 to 6 weeks; repairs arrive at random</td>
+<td>Partly. It can surface needs that are due but unnoticed (filter, service interval), never invent them</td>
+<td>Survey: services the home used in the last 90 days, and when each is next due</td>
+<td>Only 2.4% of reweighted reviews mention planned or recurring use; reviews are silent here</td>
+</tr>
+<tr>
+<td>Remember: UC comes to mind at the moment of need</td>
+<td>Customer reaches for the saved local number, the neighbour or WhatsApp group, or the app</td>
+<td>Yes</td>
+<td>Survey: "Last time something needed fixing, who did you contact first?" Review signal: mentions of a local or saved contact</td>
+<td>49 reviews mention a local or direct provider, 88 name another app</td>
+</tr>
+<tr>
+<td>Choose: UC wins against the alternatives</td>
+<td>Customer weighs trust in the result, price fairness and speed</td>
+<td>Yes, through confidence and transparency. Not through price or pro rules</td>
+<td>Post-job survey: "How sure are you the job was done right and fairly priced?" Review themes: upselling, warranty, scope</td>
+<td>Post-service doubt ranks first among customer-side areas; repairs and appliances leak to local technicians</td>
+</tr>
+<tr>
+<td>Valid completion: booked and completed, not a redo, warranty claim or refund</td>
+<td>Pro arrives, job done, no refund</td>
+<td>No. Supply and operations, ruled out</td>
+<td>Public complaints about cancellation and no-show</td>
+<td>Booking reliability is the loudest theme, 30% of lapsing reviews, but out of scope</td>
+</tr>
+</tbody>
+</table>
+<p>Redo and warranty visits are excluded from the metric, so a repair that fails and is fixed under warranty does not count as a rebook. It still shapes the next choice: the engine's warranty-friction reviews describe customers who say they are "done with" UC.</p>
+<h2>How the metric behaves by category, city and household</h2>
+<p>The same 90-day window is easy for salon and cleaning customers and hard for repair customers, because their needs recur on very different clocks. Typical service intervals below are working assumptions, not UC data.</p>
+<table>
+<thead>
+<tr>
+<th>Anchor category</th>
+<th>Typical next need in the same category</th>
+<th>Same-category rebook within 90 days</th>
+<th>Weakest branch</th>
+<th>Engine signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salon, spa, massage</td>
+<td>3 to 6 weeks</td>
+<td>Likely</td>
+<td>Remember and continuity: getting the same professional</td>
+<td>"Will definitely request her again"; rebooking the same pro is a recurring ask</td>
+</tr>
+<tr>
+<td>Cleaning and pest</td>
+<td>1 to 6 months, festival-driven</td>
+<td>Possible</td>
+<td>Choose: unclear scope, reliability</td>
+<td>Unclear scope is 10% of cleaning reviews; "good for cleaning" is the praise</td>
+</tr>
+<tr>
+<td>Appliance repair and AC</td>
+<td>AC service 6 to 12 months; repairs random</td>
+<td>Unlikely</td>
+<td>Choose: post-service doubt pushes the next need to a local technician</td>
+<td>Workmanship 22%, fix didn't last 20%, upselling 11% of appliance reviews</td>
+</tr>
+<tr>
+<td>Plumbing, electrical, carpentry</td>
+<td>Random, reactive</td>
+<td>Unlikely</td>
+<td>Choose: price compared with the local market</td>
+<td>Price is 40% of these reviews, often "local charges half"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>City.</strong> Metro households have more alternatives (apps and local technicians), so Choose matters most there. UC's Q2 FY27 letter names repeat behaviour as the next lever in Tier 2 cities, through more services beyond the basic ones, which is a Need-side lever. Play Store reviews carry no city field, so city splits need survey data.</p>
+<p><strong>Household.</strong> Three types show up in reviews. Busy working households use UC on a schedule and churn on reliability. Homes with a regular maid use InstaHelp only as a backup when she is away. Households new to a city treat UC as the default until they find local contacts: "Whenever I have any problem at home, I know I can simply book a service here." That last group is most at risk once neighbours and WhatsApp groups replace the app.</p>
+<p><strong>How they found UC.</strong> UC says about 45% of new users in markets where InstaHelp runs alongside core services arrive through InstaHelp. Their first core booking is the anchor, so whether a cheap InstaHelp habit turns into trust for a repair is a measurable cross-sell question.</p>
+<h2>Where the highest-potential opportunity lies</h2>
+<p>Post-service confidence in repair and appliance jobs is the opportunity to pursue. It is the only area that is common, linked to leaving and solvable from the customer's side. Scores come from the <a href="https://uc-rebooking-case-study.vercel.app/engine/">discovery engine</a>: prevalence after correcting for review bias, multiplied by how much more often the theme appears in lapsing reviews, multiplied by solvability within the brief.</p>
+<table>
+<thead>
+<tr>
+<th>Opportunity area</th>
+<th>Branch</th>
+<th>Score</th>
+<th>Why it ranks here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post-service confidence: was it fixed right, fairly priced, and what if it comes back</td>
+<td>Choose</td>
+<td>58.9</td>
+<td>8.6% of recent reviews; concentrated in appliance repair (38% of those reviews); can be addressed with information, without touching price or pro rules</td>
+</tr>
+<tr>
+<td>Booking reliability</td>
+<td>Valid completion</td>
+<td>15.8</td>
+<td>Largest theme, 44% of loyal-at-risk reviews, but it needs supply and operations changes the brief rules out</td>
+</tr>
+<tr>
+<td>Support access</td>
+<td>Choose</td>
+<td>9.9</td>
+<td>An operations decision; a customer tool can only route people better</td>
+</tr>
+<tr>
+<td>Need recognition and timing</td>
+<td>Need, Remember</td>
+<td>8.7</td>
+<td>Nearly invisible in reviews, which is a data gap rather than proof it is small; UC calls frequency its core lever</td>
+</tr>
+<tr>
+<td>Price and fees</td>
+<td>Choose</td>
+<td>8.4</td>
+<td>Ruled out by the brief</td>
+</tr>
+<tr>
+<td>Cross-category trust</td>
+<td>Choose</td>
+<td>6.4</td>
+<td>Rare as a main theme, but 7 times more common in lapsing reviews; it is the mechanism behind the first row</td>
+</tr>
+<tr>
+<td>Continuity with a trusted professional</td>
+<td>Remember</td>
+<td>1.6</td>
+<td>Clear in salon and InstaHelp; availability is supply-side</td>
+</tr>
+</tbody>
+</table>
+<p>The first and sixth rows describe one journey. A repair leaves the customer unsure, they get a second opinion or a cheaper part from a local technician, and from then on that technician is who they call for every home need. A solution that settles the doubt right after the job also protects the next, unrelated booking.</p>
+<h2>Part 4: problem definition</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target segment</td>
+<td>Metro households (Bengaluru, Delhi NCR, Mumbai, Hyderabad, Pune) whose anchor booking was an appliance repair, AC service, plumbing or electrical job, and who have few prior UC bookings. Typically working professionals or couples, renting or recently moved, with no trusted technician of their own yet.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>The first hours and days after the professional leaves: the job is marked complete, the rating screen has been answered, a bill with parts and a warranty period sits in the app.</td>
+</tr>
+<tr>
+<td>Product outcome to influence</td>
+<td>Share of these customers who, a week after the job, are confident it was done right and fairly priced and know what to do if it fails. This leads to the business outcome: they consider UC first at their next home need.</td>
+</tr>
+<tr>
+<td>Root cause</td>
+<td>An information gap at job close. The customer cannot check the diagnosis, cannot compare the part price with the market, and does not know how the warranty works or what "normal" looks like after the fix. The app's relationship ends at the rating screen, so the doubt gets settled elsewhere, by a neighbour or local technician, who then becomes the default contact.</td>
+</tr>
+<tr>
+<td>Existing workarounds</td>
+<td>Asking the local shop what the part costs; calling the neighbourhood technician for a second opinion; asking in society WhatsApp groups; saving the visiting professional's personal number; searching YouTube for the fault; living with the doubt and choosing differently next time.</td>
+</tr>
+<tr>
+<td>Why it creates user value</td>
+<td>Peace of mind that money was well spent, a clear warranty path if the problem returns, and less time spent re-checking. It also gives people who are new to a city a trusted base for every home need, the role the local technician plays today.</td>
+</tr>
+<tr>
+<td>Why it makes business sense</td>
+<td>About 84% of NTV comes from repeat customers. Repair customers rarely have a same-category need inside 90 days, so their rebook depends on trust carrying over to the next category. Settling doubt at job close protects that next booking without discounts, price changes or new rules for professionals, and turns warranty from a complaint source into a reason to stay.</td>
+</tr>
+</tbody>
+</table>
+<p>This is not "the customer had a bad experience." Many of these jobs went fine (86% of UC's all-time Play Store ratings are 5 stars). The customer simply has no way to know that, and the uncertainty alone is enough to send the next booking elsewhere.</p>
+<h2>How the thinking evolved</h2>
+<ol>
+<li><strong>Business metric.</strong> 90-day rebook rate looked like a frequency problem: get people to book more often.</li>
+<li><strong>Product outcomes.</strong> The breakdown split it into Need, Remember, Choose and Complete, and showed repair customers rarely have a same-category need inside 90 days. Their rebook has to come from a different category, so trust has to carry over.</li>
+<li><strong>AI discovery.</strong> The engine first pointed at reliability, the loudest complaint. After reweighting and reading only reviews that show customers leaving, the customer-side signal was different: doubt after the job about diagnosis, part price and warranty, with repairs leaking to local technicians and InstaHelp to other apps.</li>
+<li><strong>Primary research.</strong> Not done yet. Interviews were skipped because suitable respondents were not available in time.</li>
+<li><strong>Problem definition.</strong> Post-service confidence for repair and appliance customers, framed as an information gap rather than a bad experience.</li>
+</ol>
+<p><strong>What skipping interviews costs.</strong> The brief asks how primary research validated or challenged the engine, and interviews are the only way to see the silent churners and the Need and Remember branches, which reviews barely show. The problem statement above rests on public data alone. Two fixes that fit the remaining time: a 6-question Google Form shared in society or college WhatsApp groups (target 20 responses from anyone who booked UC in the last 6 months), or three 15-minute calls with friends or family who have. Either would let the deck show research confirming or challenging the hypothesis. The same respondents can then test the MVP for Part 6.</p>
+<h2>What this points to for the MVP</h2>
+<p>The MVP is an AI post-service companion. The customer describes the job they just had, in their own words or by typing what the bill lists, and an agent settles the doubt by choosing the right tool for what they ask.</p>
+<table>
+<thead>
+<tr>
+<th>Tool the agent can choose</th>
+<th>What the customer gets</th>
+<th>Branch it moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explain the job</td>
+<td>What was diagnosed and replaced, in plain language, and whether it fits the symptom they described</td>
+<td>Choose</td>
+</tr>
+<tr>
+<td>Fair-price check</td>
+<td>A typical market range for the parts and labour named, from public sources, with a clear caveat that ranges vary</td>
+<td>Choose</td>
+</tr>
+<tr>
+<td>Warranty card</td>
+<td>What is covered, until which date, which symptoms mean the fix failed, and the steps to raise a warranty request in the app</td>
+<td>Choose</td>
+</tr>
+<tr>
+<td>What to watch</td>
+<td>A 7-day checklist of what normal looks like after this fix</td>
+<td>Choose</td>
+</tr>
+<tr>
+<td>Home care plan</td>
+<td>What the home is likely to need in the next 90 days, given what the customer says about it, including an explicit "you don't need this yet"</td>
+<td>Need, Remember</td>
+</tr>
+</tbody>
+</table>
+<p>It works only from what the customer provides and public information. It does not book, message UC or professionals, or touch any account, and it does not use UC branding. Guardrails to build in from day one: the home care plan must be able to recommend nothing, and every price is shown as a range with its source.</p>
+<h2>Part 5: the MVP, AfterFix</h2>
+<p><a href="https://uc-rebooking-case-study.vercel.app/afterfix/">AfterFix</a> is a live web page. The customer types the job they just had: the appliance, the problem, what the technician said they did or replaced, the amount paid, the service date and the warranty days. They can also tick the appliances in their home and roughly when each was last serviced. The AI model reads this and decides which of three tools to call, then writes the report. In the deployed version the AI is an open model (openai/gpt-oss-120b) served through Groq, called from a small server so no key is exposed.</p>
+<table>
+<thead>
+<tr>
+<th>Tool the AI can call</th>
+<th>What it does</th>
+<th>Why it is a tool and not free text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>price_reference</td>
+<td>Matches the work described to indicative ranges from three public price guides and sums them</td>
+<td>Prices must come from a source, never from the model's memory</td>
+</tr>
+<tr>
+<td>warranty_card</td>
+<td>Computes the expiry date, days left and how to raise a claim</td>
+<td>Dates must be exact</td>
+</tr>
+<tr>
+<td>home_care_due</td>
+<td>Applies typical service intervals to the home and lists only what is due in 90 days, plus what needs nothing</td>
+<td>Stops the model inventing needs; it can return "nothing needed"</td>
+</tr>
+</tbody>
+</table>
+<p>The report has six parts: a plain-words explanation of the job, a price verdict, a warranty card with failure signs, a 7-day watch list, the 90-day plan, and polite questions to ask if something seems off. A trace panel shows which tools the AI chose. If the AI is unavailable, the page falls back to a report built from the tools alone. A "Did this settle your doubt?" question with an optional comment is saved, without the tester's name, in the tester's own browser; nothing personal leaves the page.</p>
+<p>It does not book, message anyone or touch an account. It uses no Urban Company branding or data. Price sources: an India TV News AC cost guide (March 2026), the NoBroker Bengaluru appliance price list and a Mannubhai RO cost guide.</p>
+<h2>Part 6: testing with users</h2>
+<p>Pending. The test: three people who had a home repair or appliance service in the last six months each enter that job into AfterFix while sharing their screen or sitting beside the observer, with no help. Observe where they hesitate, then ask: Did the report settle your doubt? Was anything wrong or missing? Would you open this after your next repair? The observer writes down their answers and the page's tool trace, and the results go here and on the deck.</p>
+<h2>Part 7: success metrics</h2>
+<p><strong>Business outcome.</strong> The 90-day rebook rate of repair and appliance anchor customers who used the companion, compared with a randomly held-out group who did not see it. A holdout is the only clean way to separate the companion's effect from seasonality.</p>
+<p><strong>Primary product outcome.</strong> Post-service confidence: the share of users who answer yes to "Did this settle your doubt?" right after the report, and the share who answer 4 or 5 to "How sure are you the job was done right and fairly priced?" seven days later.</p>
+<p><strong>Leading indicators.</strong> Share of eligible completed jobs where the customer opens the companion within 48 hours. Share who reach the end of the report. Share who can name their warranty end date a week later. Share of users who come back to the companion before their next home booking.</p>
+<p><strong>Right tool at the right moment.</strong> Taken from the trace on every report and checked by hand on a weekly sample:</p>
+<ul>
+<li>Tool precision: of the tool calls the AI made, the share the input actually needed (for example, price_reference when an amount was paid).</li>
+<li>Tool recall: of the reports that needed a tool, the share where the AI called it (for example, home_care_due whenever appliances were ticked).</li>
+<li>Grounding: the share of prices and dates in the report that match tool output. The target is 100%.</li>
+</ul>
+<p><strong>Not nudging services the customer doesn't need.</strong> These are guardrails, so a change that improves rebooking but breaks them does not ship:</p>
+<ul>
+<li>Every service the report recommends must appear in home_care_due's due list. The audited target is zero exceptions.</li>
+<li>The share of plans that say "nothing needed" should track what the intervals predict, not fall over time.</li>
+<li>Of services flagged as due, the share the customer later agrees were needed, from the 7-day survey.</li>
+<li>The share of comments saying the report felt pushy or salesy.</li>
+</ul>
+<p><strong>Counter-metrics.</strong> Warranty claims will likely rise at first, because customers learn how to make them. That counts as success if redo rates hold. Watch also for more disputes with professionals after an "above the usual range" verdict.</p>
+<h2>Part 8: risks and mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Why it matters</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price ranges are wrong or out of date</td>
+<td>A fair job looks overpriced, and the customer loses trust or argues with the professional</td>
+<td>Ranges carry their source and date. The verdict only flags amounts more than 25% above the range, and says to ask questions rather than treat it as proof. Refresh the ranges every quarter</td>
+</tr>
+<tr>
+<td>The AI explains the fault wrongly</td>
+<td>False reassurance or false doubt</td>
+<td>Facts come from tools only. The explanation is hedged ("likely"), the trace is visible, and a hand-labelled sample is audited regularly</td>
+</tr>
+<tr>
+<td>The tool helps the customer leave</td>
+<td>An honest "you paid above the range" could push them to a local technician</td>
+<td>That is the bet: most jobs fall inside the range, and honesty builds the trust that drives the next booking. Track it with the holdout</td>
+</tr>
+<tr>
+<td>It feels like upselling</td>
+<td>One pushy suggestion undoes the trust the tool exists to build</td>
+<td>Plans list only what the tool shows as due, "nothing needed" is a first-class answer, and the guardrail metrics above</td>
+</tr>
+<tr>
+<td>Customers type personal details</td>
+<td>Privacy, and the research rules</td>
+<td>No fields for name, phone, address or invoices, and a note asking people not to add them. Feedback is saved without names</td>
+</tr>
+<tr>
+<td>Unsafe advice on gas or electrical faults</td>
+<td>Possible harm</td>
+<td>The watch list warns to switch off and call a professional for a smell of gas or burning, sparks or a tripping switch</td>
+</tr>
+<tr>
+<td>Low adoption as a separate tool</td>
+<td>A companion nobody opens moves nothing</td>
+<td>In production it lives on the job-complete screen and in the bill notification. The MVP is a separate web page, which adds a step for testers</td>
+</tr>
+<tr>
+<td>Weak evidence base</td>
+<td>Reviews skew to extremes, and no interviews were done</td>
+<td>Bias reweighting in the discovery engine, Part 6 tests, and the 7-day survey as the first post-launch read</td>
+</tr>
+</tbody>
+</table></body></html>
