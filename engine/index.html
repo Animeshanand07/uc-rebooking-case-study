@@ -22,8 +22,55 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
    calc:(n,o)=>{calcs[n]=o.fn(...o.inputs.map(i=>window.__D[i]));},
    draw:(id,f)=>{ if(f!==undefined){reg[id]=f;} if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>run(id)); else run(id); }};
 })();
-</script></head><body>
-<p class="note-static">Discovery engine dashboard. The data is built in, so it opens without signing in. Start with "Test the workflow" below. Pipeline and data files: see the README in the project files.</p><style>
+</script><style>
+:root{--g:#17463a;--g2:#1f6f5c;--amb:#c46a12;--ink:#1d2a26;--mut:#5c6b66;--line:#e2e8e5;--bg:#f5f7f6}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{padding:0!important;background:var(--bg)!important;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.topbar{background:var(--g);color:#fff}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:#fff;color:var(--g);display:grid;place-items:center;font:700 16px Georgia,serif}
+.links a{color:#d6e7e1;text-decoration:none;font:15px system-ui,sans-serif;margin-left:18px}.links a.on,.links a:hover{color:#fff;font-weight:600}
+.secnav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.secnav a{white-space:nowrap;font:14px system-ui,sans-serif;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:999px}
+.secnav a:hover{background:#e8f1ee;color:var(--g)}
+main.wrap{padding-top:28px;padding-bottom:40px}
+.eyebrow{font:600 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:8px}
+.eyebrow.light{color:#f3c58f}
+.ucd{max-width:none!important}
+.ucd .hero{background:linear-gradient(135deg,#17463a 0%,#1f6f5c 100%);color:#fff;border-radius:20px;padding:clamp(24px,4vw,44px);margin-bottom:28px!important;box-shadow:0 10px 30px rgba(23,70,58,.18)}
+.ucd .hero h1{color:#fff;max-width:26ch}
+.ucd .hero .lede{color:#e3efeb;max-width:72ch}
+.ucd .hero .lede b{color:#fff}
+.ucd .hero .kpis{margin:0!important}
+.ucd .hero .card{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff}
+.ucd .hero .lab{color:#cfe3dc!important}
+.ucd section.panel,.tw{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 3px rgba(16,40,33,.05);margin:0 0 24px!important}
+.ucd h2,.tw h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;font-size:clamp(22px,2.4vw,28px)!important;color:var(--g);margin-bottom:8px!important}
+.ucd .card{background:#f7faf9;border-radius:12px}
+.ucd .sub,.tw p.s{color:var(--mut)!important}
+.tw{max-width:none!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.tw .c{background:#f7faf9!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:20px!important}
+.tw .ch{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:17px}
+.tw .num{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.tw button{background:var(--g)!important;border-radius:10px!important;padding:10px 18px!important;font-weight:600}
+.tw button.ghost{background:#fff!important;color:var(--g)!important;border:1px solid var(--g)!important}
+.tw textarea,.tw select,.tw input{border-radius:10px!important;border-color:#cfdad6!important}
+.tw textarea:focus,.tw select:focus,.tw input:focus{outline:2px solid #9cc9bb;border-color:var(--g2)!important}
+.tw .howto{margin-top:14px;border:1px dashed #c9d8d2;border-radius:12px;padding:14px;display:grid;gap:6px;font-size:14px;background:#fff}
+.tw .q{border-radius:12px!important;border-color:var(--line)!important}
+.tw .n{color:var(--g)}
+.tw .row:has(#fCat){display:grid;grid-template-columns:1fr 1fr;gap:8px}.tw .row:has(#fCat) select{width:100%}
+#fOut{max-height:560px;overflow-y:auto;padding-right:4px}
+.foot{color:var(--mut);font:14px system-ui,sans-serif;padding-bottom:40px}.foot a{color:var(--g2)}
+@media(max-width:700px){.links{display:none}}
+</style></head><body><header class="topbar"><div class="wrap tb"><a class="brand" href="../"><span class="logo">R</span>Rebooking Discovery Engine</a>
+<nav class="links"><a href="../">Home</a><a class="on" href="./">Engine</a><a href="../afterfix/">AfterFix MVP</a><a href="../docs/problem/">Problem</a><a href="../docs/evidence-log/">Evidence Log</a></nav></div></header>
+<nav class="secnav"><div class="wrap"><a href="#top">Overview</a><a href="#test">Try it</a><a href="#bias">Bias</a><a href="#opps">Opportunities</a><a href="#leak">Where they go</a><a href="#cats">Categories</a><a href="#segments">Segments</a><a href="#voices">Voices</a><a href="#method">Method</a></div></nav>
+<main class="wrap">
+<style>
 .tw{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1b;max-width:1180px;margin:0 0 40px}
 .tw h2{font-size:22px;margin:0 0 6px}.tw p.s{color:#5f5f5a;font-size:15px;margin:0 0 14px;max-width:80ch}
 .tw .g{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.tw .g{grid-template-columns:1fr}}
@@ -36,24 +83,7 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 .tw .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .tw .n{font-size:30px;font-family:Georgia,serif}.tw .m{color:#5f5f5a;font-size:14px}
 .tw .q{background:#fff;border:1px solid #e1dfd8;border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
-</style><section class="tw" id="test">
-<h2>Test the workflow</h2>
-<p class="s">Two ways to try the engine. On the left, paste any customer review and Claude labels it with the exact codebook used on all 479 sampled reviews. On the right, search and filter the labelled sample and see the matching customer quotes.</p>
-<div class="g">
- <div class="c"><b>1. Label a review with Claude</b>
-  <p class="m">Paste a review from the Play Store, Trustpilot or anywhere public. No personal details.</p>
-  <textarea id="twText" placeholder="e.g. AC technician replaced the capacitor and charged 1,800. Local guy says it costs 400. Never booking repairs here again."></textarea>
-  <div class="row"><button id="twGo">Label it</button><button id="twEx" style="background:#5b6b68">Use an example</button><span class="m" id="twMsg"></span></div>
-  <div id="twOut"></div>
- </div>
- <div class="c"><b>2. Search the labelled sample (479 reviews)</b>
-  <div class="row">
-   <select id="fCat"></select><select id="fTheme"></select><select id="fSent"></select><select id="fRet"></select>
-  </div>
-  <div class="row"><input id="fQ" placeholder="Search customer quotes, e.g. local, warranty" style="flex:1"></div>
-  <div id="fOut"></div>
- </div>
-</div></section>
+</style>
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
 <style>
@@ -95,7 +125,7 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 @media(max-width:560px){.ucd .bar{grid-template-columns:minmax(0,1fr) 3.4em}.ucd .bar .track{grid-column:1/-1;grid-row:2}}
 </style>
 <div class="ucd">
-<section id="top">
+<section id="top" class="hero"><div class="eyebrow light">Discovery engine · 3,018 public reviews · 479 labelled</div>
 <h1>Customers rarely stop rebooking because a job went badly. They stop because they can't tell whether a repair was done right and priced fairly.</h1>
 <p class="lede">Across <b data-draw="nrev" data-source="ratings" data-field="n" data-row="2">—</b> Play Store reviews and Trustpilot, the complaint everyone hears is booking reliability. But among reviews that show a customer going elsewhere, the trigger is a doubt after the service: a part priced above the local market, a fix that came back, a warranty that would not book. Trust earned in cleaning does not carry over to repairs, which leak to the neighbourhood technician.</p>
 <div class="kpis">
@@ -105,8 +135,26 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
  <div class="card"><div class="big"><span data-draw="k5" data-source="ratings" data-field="share_1star" data-row="3">—</span>%</div><div class="lab">1-star share on Trustpilot, a complaint site (score 1.2)</div></div>
 </div>
 </section>
+<section class="tw" id="test">
+<div class="eyebrow">Try it</div><h2>Test the workflow</h2>
+<p class="s">Two ways to try the engine. On the left, paste any customer review and the AI labels it with the exact codebook used on all 479 sampled reviews. On the right, search and filter the labelled sample and see the matching customer quotes.</p>
+<div class="g">
+ <div class="c"><div class="ch"><span class="num">1</span><b>Label a review with AI</b></div>
+  <p class="m">Paste a review from the Play Store, Trustpilot or anywhere public. No personal details.</p>
+  <textarea id="twText" placeholder="e.g. AC technician replaced the capacitor and charged 1,800. Local guy says it costs 400. Never booking repairs here again."></textarea>
+  <div class="row"><button id="twGo">Label it</button><button id="twEx" class="ghost">Use an example</button><span class="m" id="twMsg"></span></div>
+  <div id="twOut"><div class="howto"><div><b>What you get</b></div><div>Category · Sentiment · Will they book again · User type · Main reason · Alternative mentioned</div><div class="m">Same codebook as the 479 labelled reviews (pipeline/prompt.md). Runs on an open model via Groq.</div></div></div>
+ </div>
+ <div class="c"><div class="ch"><span class="num">2</span><b>Search the labelled sample (479 reviews)</b></div>
+  <div class="row">
+   <select id="fCat"></select><select id="fTheme"></select><select id="fSent"></select><select id="fRet"></select>
+  </div>
+  <div class="row"><input id="fQ" placeholder="Search customer quotes, e.g. local, warranty" style="flex:1"></div>
+  <div id="fOut"></div>
+ </div>
+</div></section>
 
-<section id="bias">
+<section id="bias" class="panel"><div class="eyebrow">Step 1 · Correct the bias</div>
 <h2>Correcting for who writes reviews changes the picture</h2>
 <p class="sub">Share of reviews whose main reason is each theme. "As sampled" weights every star equally. "Recent mix" reweights to the star mix of the newest 2,040 reviews. "All-time mix" reweights to UC's 21.5 lakh Play Store ratings, where 86% are 5 stars. Only the random half of the sample is used here, so the signal-rich half cannot inflate any theme.</p>
 <div class="ctrl"><label for="wsel">Weight by</label>
@@ -114,7 +162,7 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 <div class="bars" data-draw="themes" data-source="themes" role="img" aria-label="Theme prevalence bars"></div>
 </section>
 
-<section id="opps">
+<section id="opps" class="panel"><div class="eyebrow">Step 2 · Score</div>
 <h2>Opportunity areas, scored for a customer-side solution</h2>
 <p class="sub">Score = average reweighted prevalence × link to leaving (share among lapsing reviews ÷ share overall, capped) × solvability without changing price, pay or how professionals are managed. Solvability is an analyst judgement, written in the last column.</p>
 <div class="scroll"><table data-source="opps" data-row-key="rank">
@@ -122,7 +170,7 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 <tbody data-draw="oppt"></tbody></table></div>
 </section>
 
-<section id="leak">
+<section id="leak" class="panel"><div class="eyebrow">Step 3 · Follow the leak</div>
 <h2>Where customers go instead</h2>
 <p class="sub">Reviews that show an alternative to UC (a local technician, contacting the pro directly, a competitor app, or "used it once"). Core repairs leak to local providers; InstaHelp leaks to other apps.</p>
 <div class="two">
@@ -136,14 +184,14 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 <tbody data-draw="sigt"></tbody></table></div>
 </section>
 
-<section id="cats">
+<section id="cats" class="panel"><div class="eyebrow">By category</div>
 <h2>The reason depends on the category</h2>
 <p class="sub">Share of labelled reviews in each category by main theme (Play Store sample + Trustpilot). Appliance repair is dominated by workmanship, fixes that don't last and upselling; cleaning by reliability and unclear scope.</p>
 <div class="scroll"><table class="heat"><thead><tr><th>Category (n)</th><th>Reliability</th><th>Price</th><th>Workmanship</th><th>Fix didn't last</th><th>Upselling</th><th>Unclear scope</th><th>Same pro</th><th>Support</th><th>Praise</th></tr></thead>
 <tbody data-draw="heat" data-source="cats"></tbody></table></div>
 </section>
 
-<section id="segments">
+<section id="segments" class="panel"><div class="eyebrow">By segment</div>
 <h2>What returners and leavers talk about</h2>
 <p class="sub">Returners say they keep booking or call themselves regular users. Lapsing reviews say they stopped or show an alternative. "Loyal but at risk" are regular users who are now negative, the group a rebooking product can still save.</p>
 <div class="ctrl"><label for="ssel">Group</label>
@@ -152,19 +200,19 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 <div class="bars" data-draw="seg" data-source="segments" role="img" aria-label="Themes for selected group"></div>
 </section>
 
-<section id="voices">
+<section id="voices" class="panel"><div class="eyebrow">Customer voices</div>
 <h2>In their own words</h2>
 <p class="sub">Excerpts, lightly trimmed. Names of professionals and reviewers removed.</p>
 <div class="quotes" data-draw="quotes" data-source="quotes"></div>
 </section>
 
-<section id="investor">
+<section id="investor" class="panel"><div class="eyebrow">Company context</div>
 <h2>What UC's own disclosures say about repeat behaviour</h2>
 <p class="sub">Context from the Q2 FY27 shareholder letter and earnings call (October 2026). UC does not publish repeat rate by category, so public feedback is the only window into why.</p>
 <div class="scroll"><table data-source="investor" data-row-key="metric"><thead><tr><th data-field="metric">Metric</th><th data-field="value">Value</th><th data-field="source">Source</th></tr></thead><tbody data-draw="invt"></tbody></table></div>
 </section>
 
-<section id="method">
+<section id="method" class="panel"><div class="eyebrow">Method</div>
 <h2>How the engine works</h2>
 <div class="flow">
  <div class="card"><b>1. Collect</b>3,018 Play Store reviews (newest + most relevant), 72 Trustpilot reviews, UC shareholder letter and earnings call. No logins, no reviewer names kept.</div>
@@ -177,7 +225,7 @@ window.__D={"ratings": [{"source": "Play Store, all-time ratings", "s1": "60579"
 <ol>
 <li><b>Complainer bias.</b> Written reviews skew negative: 47% of collected reviews are 1-star, against 2.8% of all-time ratings, and Trustpilot is 96% 1-star. Prevalence is shown under three weightings so no single source sets the ranking. The random half of the sample feeds prevalence; the signal-rich half is only read for depth.</li>
 <li><b>Silent-churner bias.</b> Lapsed customers rarely write. The engine looks for indirect traces (going local, naming another app, "first time", wanting the same pro) and for happy 4-5 star reviewers who never say they will return. Only 2.4% of reweighted reviews touch Need or Remember at all, even though UC's own letter calls frequency the core lever: reviews describe the moment of choosing, not the long gap before the next need. Interviews must cover that gap.</li>
-<li><b>Validation.</b> A 20-review golden set (four per star, from the random half) is ready for hand-labelling; agreement with Claude's labels per field goes into the AI Evidence Log. The full label table is attached as a source so every count can be checked.</li>
+<li><b>Validation.</b> A 20-review golden set (four per star, from the random half) was hand-labelled blind: agreement was 80% on sentiment, 83% on main reason and 40% on return intent (67% overall); details in the AI Evidence Log. The full label table is attached as a source so every count can be checked.</li>
 <li><b>Limits.</b> Reddit, YouTube, MouthShut and Indian complaint forums were blocked from this build environment; the repo has a Reddit collector to run locally. The sample is 479 labelled reviews, so category cells under about 25 reviews are directional. One primary theme per review undercounts reviews with two complaints. Play Store has no city or acquisition-channel field, so those splits need interviews.</li>
 <li><b>Re-run.</b> pipeline/collect_playstore.py → classify.py (Claude API, prompt.md) → analyze.py → export.py. Same schema and weights.</li>
 </ol></details>
@@ -326,7 +374,7 @@ $('twGo').onclick=async()=>{
   let t='';
   if(sample){const res=await sample(PROMPT+"\n\nReview:\n"+text.slice(0,3000),{modelTier:'quick'}); t=(res&&res.text)||'';}
   else {const r=await fetch('../api/label',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})}); const j=await r.json().catch(()=>({})); if(!r.ok) throw {code:r.status===429?'rate_limited':'server'}; t=j.text||'';} let o=null; try{o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));}catch(e){}
-  if(!o){$('twMsg').textContent='Claude did not return valid labels. Try again.';return;}
+  if(!o){$('twMsg').textContent='The AI did not return valid labels. Try again.';return;}
   const tb=document.createElement('table');
   Object.keys(F).forEach(k=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=F[k];const b=document.createElement('td');const v=String(o[k]??'');b.textContent=v+(CODES[k]&&CODES[k][v]?' · '+CODES[k][v]:'');tr.append(a,b);tb.appendChild(tr);});
   $('twOut').appendChild(tb);
@@ -338,4 +386,4 @@ $('twGo').onclick=async()=>{
 };
 })();
 </script>
-</body></html>
+</main><footer class="wrap foot">Built from public data only. No logins, no reviewer names. <a href="https://github.com/Animeshanand07/uc-rebooking-case-study">Code and data on GitHub</a></footer></body></html>
