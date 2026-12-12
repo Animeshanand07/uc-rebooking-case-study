@@ -29,3 +29,11 @@ Reliability is the loudest complaint, but it is ops/supply (out of scope). Among
 elsewhere, core repairs and appliances leak to the local technician after a post-service doubt (price vs local market,
 a fix that came back, warranty friction); InstaHelp leaks to competitor apps. Trust earned in cleaning doesn't carry
 over to repairs. Need/Remember drivers are nearly invisible in reviews (silent-churn bias): validate in interviews.
+
+## Web app and deployment
+- `index.html`, `engine/`, `afterfix/`: the pages. On GitHub Pages they run without AI (tools only).
+- `api/agent.js` (AfterFix agent: the model picks among price_reference, warranty_card, home_care_due), `api/label.js` (review labeller), `api/health.js`.
+- `lib/llm.js`: tool-use loop for Anthropic (`ANTHROPIC_API_KEY`, optional `ANTHROPIC_MODEL`) or Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`).
+- Vercel: import the repo, framework "Other", add one key as an environment variable, deploy.
+- Render: New > Blueprint (uses `render.yaml`) or Web Service with start command `node server.js`; add the key.
+- Local: `GEMINI_API_KEY=... node server.js`, then open http://localhost:3000

@@ -315,16 +315,17 @@ function draw(){
  qs.slice(0,8).forEach(x=>{const d=document.createElement('div');d.className='q';const t1=document.createElement('div');t1.textContent='"'+x.quote+'"';const t2=document.createElement('div');t2.className='m';t2.textContent=x.source+' · '+x.star+'★ · '+x.category+' · '+x.tag;d.append(t1,t2);out.appendChild(d);});
 }
 draw();
-let sample=null,busy=false;
-(async()=>{try{if(window.claude&&claude.use) sample=await claude.use('sample');}catch(e){} if(!sample){$('twMsg').textContent='The AI labeller runs in the claude.ai version of this page: https://claude.ai/artifact/SXr8uEubbucjEoQ2gjSrBy (free sign-in). Search and all charts work here.';}})();
+let sample=null,server=false,busy=false;
+(async()=>{try{if(window.claude&&claude.use) sample=await claude.use('sample');}catch(e){} if(!sample){try{const h=await (await fetch('../api/health')).json();server=!!(h&&h.ai);}catch(e){} if(!server) $('twMsg').textContent='The AI labeller is not switched on for this copy. Search and all charts work.';}})();
 $('twEx').onclick=()=>{$('twText').value="Booked AC repair. Technician said the PCB was gone and charged 4,500. Two weeks later same problem. Warranty request keeps getting rescheduled. My building's local mechanic fixed it for 600. Won't use them for repairs again.";};
 $('twGo').onclick=async()=>{
  const text=$('twText').value.trim(); if(!text||busy) return;
- if(!sample){$('twMsg').textContent='Open the claude.ai version to run the AI labeller: https://claude.ai/artifact/SXr8uEubbucjEoQ2gjSrBy';return;}
+ if(!sample&&!server){$('twMsg').textContent='The AI labeller is not switched on for this copy.';return;}
  busy=true;$('twGo').disabled=true;$('twMsg').textContent='Labelling…';$('twOut').textContent='';
  try{
-  const res=await sample(PROMPT+"\n\nReview:\n"+text.slice(0,3000),{modelTier:'quick'});
-  const t=(res&&res.text)||''; let o=null; try{o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));}catch(e){}
+  let t='';
+  if(sample){const res=await sample(PROMPT+"\n\nReview:\n"+text.slice(0,3000),{modelTier:'quick'}); t=(res&&res.text)||'';}
+  else {const r=await fetch('../api/label',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})}); const j=await r.json().catch(()=>({})); if(!r.ok) throw {code:r.status===429?'rate_limited':'server'}; t=j.text||'';} let o=null; try{o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));}catch(e){}
   if(!o){$('twMsg').textContent='Claude did not return valid labels. Try again.';return;}
   const tb=document.createElement('table');
   Object.keys(F).forEach(k=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=F[k];const b=document.createElement('td');const v=String(o[k]??'');b.textContent=v+(CODES[k]&&CODES[k][v]?' · '+CODES[k][v]:'');tr.append(a,b);tb.appendChild(tr);});

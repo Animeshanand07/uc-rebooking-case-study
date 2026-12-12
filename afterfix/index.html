@@ -351,14 +351,28 @@ async function runAI(f){
   renderList("askBody", out.questions, "No questions needed.");
 }
 
+let server=false;
+async function runServer(f){
+  const r = await fetch("../api/agent",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(f)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw {code: r.status===429?"rate_limited":"server", message:j.error};
+  (j.trace||[]).forEach(trace);
+  const st=j.state||{}, out=j.report;
+  const price = st.price || price_reference({appliance:f.appliance, work_text:f.work});
+  const war = st.warranty || warranty_card({service_date:f.service_date,warranty_days:f.warranty_days});
+  const plan = st.plan || (f.home.length? home_care_due({home:f.home}) : null);
+  if(!out){ renderText("explainBody",[j.text||"The assistant didn't return an answer."]); renderPrice(price,f.paid); renderWarranty(war,[]); renderList("watchBody",[],"—"); renderPlan(plan); renderList("askBody",[],"—"); return; }
+  renderText("explainBody", out.explanation); renderPrice(price, f.paid, out.price_verdict); renderWarranty(war, out.warranty_symptoms);
+  renderList("watchBody", out.watch_list, "Nothing specific to watch."); renderPlan(plan, out.care_note); renderList("askBody", out.questions, "No questions needed.");
+}
 async function go(){
   if(busy) return; const f=readForm();
   if(!f.work && !f.problem){ $("status").textContent="Add what the problem was or what was done first."; return; }
   busy=true; $("go").disabled=true; $("status").textContent="Working on your report…"; traceLines=[]; $("trace").textContent="";
   $("results").classList.remove("hidden"); $("fbmsg").textContent="";
   try{
-    lastReport={appliance:f.appliance, ai:!!sample, home_count:f.home.length};
-    if(sample) await runAI(f); else runWithoutAI(f);
+    lastReport={appliance:f.appliance, ai:!!(sample||server), home_count:f.home.length};
+    if(sample) await runAI(f); else if(server) await runServer(f); else runWithoutAI(f);
     $("status").textContent="";
   }catch(e){
     const code=e&&e.code;
@@ -395,7 +409,8 @@ document.querySelectorAll("[data-fb]").forEach(b=>b.addEventListener("click", as
 (async()=>{ try{ if(window.claude && claude.use){ db = await claude.use("db"); user = await claude.use("user"); } }catch(e){ db=null; } })();
 
 (async()=>{ try{ if(window.claude && claude.use){ sample = await claude.use("sample"); } }catch(e){ sample=null; }
-  if(!sample) $("status").textContent="This copy uses the built-in tools only. For the full AI version open https://claude.ai/artifact/HMeXEGk9nDFzd4rVF2RphH"; })();
+  if(!sample){ try{ const h=await (await fetch("../api/health")).json(); server=!!(h&&h.ai); }catch(e){ server=false; } }
+  if(!sample && !server) $("status").textContent="AI is not switched on for this copy, so AfterFix uses its built-in tools only."; })();
 </script>
 </body>
 </html>
