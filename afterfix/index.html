@@ -229,7 +229,10 @@ function warranty_card({service_date, warranty_days}){
   const exp = addDays(d, days);
   const left = Math.ceil((exp - new Date())/86400000);
   return {service_date:fmt(d), warranty_days:days, expires_on:fmt(exp), days_left:Math.max(left,0), status: days===0? "no warranty stated" : left<0? "expired" : left<=7? "ending soon" : "active",
-    how_to_claim:"Raise it from the booking in the app you used, under the help or warranty section, before the expiry date. Describe the symptom and when it started. Keep the replaced part's name and the amount paid noted down."};
+    expired_days_ago: (days>0 && left<0)? -left : 0,
+    how_to_claim: (days>0 && left<0)? "This warranty has ended, so a repeat problem would usually be a new paid job. You can still ask through the help section of the booking whether they will check it, and mention the earlier repair and date."
+      : days===0? "No warranty was stated. Ask the provider through the booking's help section whether this job carries one."
+      : "Raise it from the booking in the app you used, under the help or warranty section, before the expiry date. Describe the symptom and when it started. Keep the replaced part's name and the amount paid noted down."};
 }
 function home_care_due({home}){
   const due=[], fine=[];
@@ -273,9 +276,10 @@ function renderWarranty(w, symptoms){
   const c=el("div",null,"wcard");
   const st = w.status==="active"? "pill" : w.status==="ending soon"? "pill warn" : "pill bad";
   c.appendChild(el("span",w.status,st));
-  c.appendChild(el("div","Valid till "+w.expires_on,"big"));
-  c.appendChild(el("div",w.days_left+" days left · serviced "+w.service_date+" · "+w.warranty_days+"-day warranty"));
-  if(symptoms && symptoms.length){ c.appendChild(el("h3","Raise a warranty claim if you see")); list(c,symptoms); }
+  const ended = w.status==="expired";
+  c.appendChild(el("div",(ended?"Ended on ":"Valid till ")+w.expires_on,"big"));
+  c.appendChild(el("div",(ended? "Expired "+w.expired_days_ago+" day"+(w.expired_days_ago===1?"":"s")+" ago" : w.days_left+" days left")+" · serviced "+w.service_date+" · "+w.warranty_days+"-day warranty"));
+  if(symptoms && symptoms.length){ c.appendChild(el("h3", ended? "Signs the fix has failed" : "Raise a warranty claim if you see")); list(c,symptoms); }
   c.appendChild(el("p",w.how_to_claim,"note"));
   b.appendChild(c);
 }
