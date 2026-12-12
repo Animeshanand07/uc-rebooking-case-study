@@ -33,7 +33,7 @@ over to repairs. Need/Remember drivers are nearly invisible in reviews (silent-c
 ## Web app and deployment
 - `index.html`, `engine/`, `afterfix/`: the pages. On GitHub Pages they run without AI (tools only).
 - `api/agent.js` (AfterFix agent: the model picks among price_reference, warranty_card, home_care_due), `api/label.js` (review labeller), `api/health.js`.
-- `lib/llm.js`: tool-use loop for Anthropic (`ANTHROPIC_API_KEY`, optional `ANTHROPIC_MODEL`) or Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`).
+- `lib/llm.js`: tool-use loop for Anthropic (`ANTHROPIC_API_KEY`, optional `ANTHROPIC_MODEL`) Groq (`GROQ_API_KEY`, optional `GROQ_MODEL`, default llama-3.3-70b-versatile) or Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`).
 - Vercel: import the repo, framework "Other", add one key as an environment variable, deploy.
 - Render: New > Blueprint (uses `render.yaml`) or Web Service with start command `node server.js`; add the key.
 - Local: `GEMINI_API_KEY=... node server.js`, then open http://localhost:3000
