@@ -276,11 +276,11 @@ function renderPrice(pr, paid, verdictText){
   if(pr && pr.matched_items && pr.matched_items.length){
     const t=el("table"); const hr=el("tr"); ["Item","Typical range"].forEach(h=>hr.appendChild(el("th",h))); t.appendChild(hr);
     pr.matched_items.forEach(m=>{const tr=el("tr"); tr.appendChild(el("td",m.item)); tr.appendChild(el("td", m.low===m.high? inr(m.low) : inr(m.low)+" to "+inr(m.high))); t.appendChild(tr);});
-    const tr=el("tr"); tr.appendChild(el("td","Combined")); tr.appendChild(el("td",inr(pr.combined_low)+" to "+inr(pr.combined_high))); t.appendChild(tr);
+    if(pr.matched_items.length>1){ const tr=el("tr"); tr.appendChild(el("td","Combined")); tr.appendChild(el("td",inr(pr.combined_low)+" to "+inr(pr.combined_high))); t.appendChild(tr); }
     b.appendChild(t);
     if(pr.general) b.appendChild(el("p",pr.note,"note"));
     if(paid){ const p=el("p"); let cls="pill", lab="Within the usual range";
-      if(paid>pr.combined_high*1.25){cls="pill bad"; lab="Well above the usual range";} else if(paid>pr.combined_high){cls="pill warn"; lab="A bit above the usual range";} else if(paid<pr.combined_low*0.8){cls="pill"; lab="Below the usual range";}
+      if(paid>pr.combined_high*1.25){cls="pill bad"; lab="Well above the usual range";} else if(paid>pr.combined_high){cls="pill warn"; lab="A bit above the usual range";} else if(paid<pr.combined_low){cls="pill"; lab=paid<pr.combined_low*0.8?"Well below the usual range":"A bit below the usual range";}
       lastReport.price_status=lab; p.appendChild(el("span",lab,cls)); p.appendChild(el("span","  You paid "+inr(paid)+".")); b.appendChild(p); }
     if(verdictText) b.appendChild(el("p",verdictText));
   } else {
