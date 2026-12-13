@@ -285,7 +285,7 @@ pre{background:#f4f7f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:
 <p>The report has six parts: a plain-words explanation of the job, a price verdict, a warranty card with failure signs, a 7-day watch list, the 90-day plan, and polite questions to ask if something seems off. A trace panel shows which tools the AI chose. If the AI is unavailable, the page falls back to a report built from the tools alone. A "Did this settle your doubt?" question with an optional comment is saved, without the tester's name, in the tester's own browser; nothing personal leaves the page.</p>
 <p>It does not book, message anyone or touch an account. It uses no Urban Company branding or data. Price sources: an India TV News AC cost guide (March 2026), the NoBroker Bengaluru appliance price list and a Mannubhai RO cost guide.</p>
 <h2>Part 6: testing with users</h2>
-<p>2 of 3 tests done so far. The test: three people who had a home repair or appliance service in the last six months each enter that job into AfterFix while sharing their screen or sitting beside the observer, with no help. Observe where they hesitate, then ask: Did the report settle your doubt? Was anything wrong or missing? Would you open this after your next repair? The observer writes down their answers and the page's tool trace, and the results go here and on the deck.</p>
+<p>All 3 tests done (13 Dec 2026). The test: three people who had a home repair or appliance service in the last six months each enter that job into AfterFix while sharing their screen or sitting beside the observer, with no help. Observe where they hesitate, then ask: Did the report settle your doubt? Was anything wrong or missing? Would you open this after your next repair? The observer writes down their answers and the page's tool trace, and the results go here and on the deck.</p>
 <p><strong>Tester 1 (13 Dec 2026).</strong> Microwave repair in Bangalore, ₹1,300 paid, serviced 21 April 2026 with a 30-day warranty. The tester only knew that "something is not working inside it".</p>
 <ul>
 <li>Did it settle the doubt? Partly yes.</li>
@@ -300,6 +300,14 @@ pre{background:#f4f7f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:
 <li>Would they use it again? "Most probably yes."</li>
 </ul>
 <p>What changed as a result: the observer caught a real error that the tester did not. There was no geyser data in the price table, yet the AI wrote that ₹2,000 was within the typical range. The page now blocks any price judgement when no price data matched, and geyser and microwave prices from public NoBroker lists were added. With the geyser heating element range of ₹675 to ₹1,950, the same job now reads as slightly above the typical range. This is logged as correction 6 in the AI Evidence Log.</p>
+<p><strong>Tester 3 (13 Dec 2026).</strong> Washing machine in Bangalore that ran but whose drum did not turn; the technician replaced the motor and cleaned it. ₹3,400 paid, serviced 1 December 2026 with a 60-day warranty (48 days left). No worry yet.</p>
+<ul>
+<li>Did it settle the doubt? Yes.</li>
+<li>Wrong or missing: nothing.</li>
+<li>Would they use it again? Yes.</li>
+</ul>
+<p>What changed as a result: the price label said "Within the usual range" while the AI's text correctly said ₹3,400 is below the ₹3,900 to ₹4,000 range. The label rule only flagged prices more than 20% below the range; it now says "A bit below" or "Well below" whenever the amount is under the low end, so label and text agree. A duplicate "Combined" row shown when only one part matched was also removed.</p>
+<p><strong>What the three tests show.</strong> All three testers found the plain-words summary useful, and two of three said they would use AfterFix again without hesitation. The one "maybe" came from the only job with no price data, which confirms that the price check is the core of the value. Each test also found a real defect (expired warranty display, an invented price verdict, a mismatched price label), and all three are fixed. Three testers is a small sample: this shows the idea is understood and wanted, not that it will raise rebooking.</p>
 <h2>Part 7: success metrics</h2>
 <p><strong>Business outcome.</strong> The 90-day rebook rate of repair and appliance anchor customers who used the companion, compared with a randomly held-out group who did not see it. A holdout is the only clean way to separate the companion's effect from seasonality.</p>
 <p><strong>Primary product outcome.</strong> Post-service confidence: the share of users who answer yes to "Did this settle your doubt?" right after the report, and the share who answer 4 or 5 to "How sure are you the job was done right and fairly priced?" seven days later.</p>
