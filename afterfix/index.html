@@ -1,60 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AfterFix: your post-repair companion</title>
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mute:#5f5f5a;--line:#e3e1da;--acc:#1f6f5c;--acc2:#e9f3ef;--warn:#9a4b00;--warnbg:#fff4e5;--bad:#a12b2b}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#eeede8;--mute:#a7a59d;--line:#34332f;--acc:#5cc2a5;--acc2:#1c2e28;--warn:#ffb866;--warnbg:#2e2416;--bad:#ff8a8a}}
+:root{--ink:#0f0f0f;--mute:#545454;--line:#e8e8e8;--panel:#f5f5f5;--bg:#fff;--acc:#6e42e5;--acc2:#f0ebff;--acc3:#b9a3ff;--ok:#1a7f4b;--okbg:#e7f6ee;--warn:#9a5b00;--warnbg:#fff4e0;--bad:#b42318;--badbg:#fdecea}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:19px;margin:0 0 10px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--ink);color:#fff}
+.tb{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{color:#fff;text-decoration:none;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-weight:700;font-size:15px}
+.tbnote{color:#bdbdbd;font-size:14px}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(26px,4.5vw,52px);margin:28px 0;box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.hero .eyebrow{color:var(--acc3)}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:680;margin:0 0 14px;max-width:20ch}
+.hero .lede{color:#e2e2e2;max-width:64ch;margin:0 0 24px;font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:26px}
+.feat{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:14px;padding:16px}
+.feat b{display:block;font-size:16px;margin-bottom:2px}
+.feat span{color:#c9c9c9;font-size:14px}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;margin-bottom:10px;font-size:17px}
+.cta{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:650;padding:12px 22px;border-radius:12px}
+.cta:hover{background:var(--acc2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:20px;box-shadow:0 1px 3px rgba(16,16,16,.05)}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+h2{font-size:clamp(20px,2.2vw,24px);letter-spacing:-.01em;font-weight:650;margin:0 0 10px}
+.step h2{margin:0}
 h3{font-size:16px;margin:14px 0 6px}
-.sub{color:var(--mute);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-textarea{min-height:64px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card .grid{margin-top:14px}
+label{display:block;font-size:14px;font-weight:600;color:#2b2b2b;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dcdcdc;border-radius:12px;background:#fafafa;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc3);border-color:var(--acc);background:#fff}
+textarea{min-height:76px;resize:vertical}
 .full{grid-column:1/-1}
-button{font:inherit;border:0;border-radius:8px;padding:11px 18px;cursor:pointer}
-.primary{background:var(--acc);color:#fff;font-weight:600}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button{font:inherit;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;transition:transform .05s}
+button:active{transform:translateY(1px)}
+.primary{background:var(--acc);color:#fff;font-weight:650;box-shadow:0 6px 16px rgba(110,66,229,.28)}
+.primary:hover{background:#5b33cf}
+.ghost{background:#fff;border:1px solid var(--ink);color:var(--ink);font-weight:600}
+.ghost:hover{background:var(--panel)}
 button:disabled{opacity:.55;cursor:wait}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.app{border:1px solid var(--line);border-radius:8px;padding:8px}
-.app label{color:var(--ink);display:flex;gap:6px;align-items:center;margin:0}
-.app input[type=checkbox]{width:auto}
-.app select{margin-top:6px;padding:6px;font-size:14px}
-.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.actions{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 28px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.app{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel)}
+.app:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.app label{display:flex;gap:8px;align-items:center;margin:0;font-weight:600}
+.app input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.app select{margin-top:8px;padding:8px;font-size:14px;background:#fff}
+.pill{display:inline-block;font-size:14px;padding:4px 12px;border-radius:99px;background:var(--okbg);color:var(--ok);font-weight:650}
 .pill.warn{background:var(--warnbg);color:var(--warn)}
-.pill.bad{background:var(--warnbg);color:var(--bad)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
 ul{margin:6px 0;padding-left:20px}
-li{margin:3px 0}
-.trace{font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:260px;overflow:auto;white-space:pre-wrap}
+li{margin:4px 0}
+.trace{font:14px/1.5 ui-monospace,Menlo,monospace;background:#0f0f0f;color:#e8e8e8;border-radius:12px;padding:14px;max-height:280px;overflow:auto;white-space:pre-wrap}
 .note{font-size:14px;color:var(--mute)}
-.wcard{border:2px dashed var(--acc);border-radius:12px;padding:14px;background:var(--acc2)}
-.wcard .big{font-size:22px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.wcard{border:2px dashed var(--acc);border-radius:16px;padding:18px;background:var(--acc2)}
+.wcard .big{font-size:24px;font-weight:700;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .hidden{display:none}
 .out p{margin:6px 0}
-.fb button{padding:8px 14px}
+.reshead{margin:8px 0 18px}
+.reshead h2{font-size:clamp(24px,3vw,32px);margin:0}
+#results .card h2{display:flex;align-items:center;gap:10px}
+#results .card h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+#explain{background:var(--acc2);border-color:#ddd2ff}
+.fb{background:var(--panel)}
+.fb button{padding:9px 18px}
+.trust{background:var(--panel);border:0}
+.trust b{color:var(--ink)}
 a{color:var(--acc)}
+@media (min-width:761px){.actions{position:sticky;bottom:12px;z-index:5}}
+.foot{color:var(--mute);font-size:14px;padding:6px 0 40px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>AfterFix</h1>
-  <p class="sub">Just had a home repair or appliance service? Tell AfterFix what was done. It explains the job in plain words, checks the price against public price guides, makes your warranty card, tells you what to watch for this week, and shows what (if anything) your home needs in the next 90 days.</p>
+<header class="topbar"><div class="wrap tb"><a class="brand" href="../"><span class="logo">A</span>AfterFix</a><span class="tbnote">Post-repair companion</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Just had a repair or appliance service?</div>
+    <h1>Know the job was done right, priced fairly and covered.</h1>
+    <p class="lede">Tell AfterFix what the technician did. In under a minute you get the job in plain words, a price check against public price guides, your warranty card, what to watch this week, and what (if anything) your home needs in the next 90 days.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">💬</div><b>Plain-words explanation</b><span>What was wrong and what was fixed</span></div>
+      <div class="feat"><div class="ico">₹</div><b>Fair-price check</b><span>Compared with sourced public ranges</span></div>
+      <div class="feat"><div class="ico">🛡️</div><b>Warranty card</b><span>Expiry date and signs to claim</span></div>
+      <div class="feat"><div class="ico">🗓️</div><b>90-day home plan</b><span>Says "nothing needed" when that's true</span></div>
+    </div>
+    <a class="cta" href="#form">Check my repair ↓</a>
+  </section>
 
-  <div class="card">
-    <h2>1. The job you just had done</h2>
+  <div class="card" id="form">
+    <div class="step"><span class="num">1</span><h2>The job you just had done</h2></div>
     <div class="grid">
       <div><label for="appliance">Appliance or service</label>
         <select id="appliance">
@@ -71,34 +118,37 @@ a{color:var(--acc)}
       <div><label for="wdays">Warranty given (days)</label><input id="wdays" type="number" min="0" value="30"></div>
       <div><label for="worry">Anything worrying you? (optional)</label><input id="worry" placeholder="e.g. Was gas refill really needed?"></div>
     </div>
-    <p class="note">Don't add your name, phone, address, invoice or screenshots. AfterFix only needs the details above.</p>
+    <p class="note">🔒 Don't add your name, phone, address, invoice or screenshots. AfterFix only needs the details above.</p>
   </div>
 
   <div class="card">
-    <h2>2. Your home (for the 90-day plan)</h2>
+    <div class="step"><span class="num">2</span><h2>Your home (for the 90-day plan)</h2></div>
     <p class="note">Tick the appliances you have and roughly when each was last serviced. AfterFix will say "nothing needed" when that's the honest answer.</p>
     <div class="apps" id="apps"></div>
   </div>
 
-  <div class="row" style="margin-bottom:18px">
+  <div class="row actions">
     <button class="primary" id="go">Make my after-service report</button>
     <button class="ghost" id="example">Fill an example</button>
     <span class="note" id="status"></span>
   </div>
 
   <div id="results" class="hidden">
-    <div class="card out" id="explain"><h2>What was done, in plain words</h2><div id="explainBody"></div></div>
+    <div class="reshead"><div class="eyebrow">Your after-service report</div><h2>Here's what we found</h2></div>
+    <div class="card out" id="explain"><h2><span class="dot"></span>What was done, in plain words</h2><div id="explainBody"></div></div>
     <div class="grid">
-      <div class="card" id="priceCard"><h2>Was the price fair?</h2><div id="priceBody"></div></div>
-      <div class="card"><h2>Your warranty card</h2><div id="warrantyBody"></div></div>
+      <div class="card" id="priceCard"><h2><span class="dot"></span>Was the price fair?</h2><div id="priceBody"></div></div>
+      <div class="card"><h2><span class="dot"></span>Your warranty card</h2><div id="warrantyBody"></div></div>
     </div>
-    <div class="card"><h2>Watch list for the next 7 days</h2><div id="watchBody"></div></div>
-    <div class="card"><h2>Your 90-day home care plan</h2><div id="planBody"></div></div>
-    <div class="card"><h2>Questions worth asking</h2><div id="askBody"></div></div>
+    <div class="grid">
+      <div class="card"><h2><span class="dot"></span>Watch list for the next 7 days</h2><div id="watchBody"></div></div>
+      <div class="card"><h2><span class="dot"></span>Your 90-day home care plan</h2><div id="planBody"></div></div>
+    </div>
+    <div class="card"><h2><span class="dot"></span>Questions worth asking</h2><div id="askBody"></div></div>
     <div class="card fb"><h2>Did this settle your doubt?</h2>
       <label for="fbtext">What confused you or was missing? (optional, no personal details)</label>
       <textarea id="fbtext" placeholder="e.g. I didn't know my gas type"></textarea>
-      <div class="row" style="margin-top:10px"><button class="ghost" data-fb="yes">Yes</button><button class="ghost" data-fb="partly">Partly</button><button class="ghost" data-fb="no">No</button><span class="note" id="fbmsg"></span></div>
+      <div class="row" style="margin-top:12px"><button class="ghost" data-fb="yes">Yes</button><button class="ghost" data-fb="partly">Partly</button><button class="ghost" data-fb="no">No</button><span class="note" id="fbmsg"></span></div>
       <p class="note">Your answer is saved without your name, along with the appliance type and what the report showed, to help improve AfterFix.</p>
     </div>
     <div class="card"><h2>How AfterFix worked this out</h2>
@@ -107,11 +157,12 @@ a{color:var(--acc)}
     </div>
   </div>
 
-  <div class="card note">
+  <div class="card note trust">
     <b>What AfterFix does not do.</b> It doesn't book anything, contact any company or technician, or touch any account. It works only from what you type and from public price guides. Prices are indicative ranges from those guides and vary by city, brand and model: treat them as a reason to ask questions, not as proof.
     <div id="srcList" style="margin-top:8px"></div>
   </div>
-</div>
+</main>
+<div class="wrap foot">AfterFix MVP · <a href="../">Case study home</a></div>
 
 <script>
 // ---------- Reference data (public price guides, fetched Dec 2026) ----------
